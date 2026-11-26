@@ -1,0 +1,43 @@
+{
+  "../../packages/sun/src/assets/corona.png": {
+    "file": "assets/corona-BKbqBd5y.png",
+    "src": "../../packages/sun/src/assets/corona.png"
+  },
+  "../../packages/sun/src/assets/solarflare.png": {
+    "file": "assets/solarflare-D_m4non6.png",
+    "src": "../../packages/sun/src/assets/solarflare.png"
+  },
+  "../../packages/sun/src/assets/star_color_modified.png": {
+    "file": "assets/star_color_modified-KqxsXAXA.png",
+    "src": "../../packages/sun/src/assets/star_color_modified.png"
+  },
+  "../../packages/sun/src/assets/sun_halo.png": {
+    "file": "assets/sun_halo-DahE3Frz.png",
+    "src": "../../packages/sun/src/assets/sun_halo.png"
+  },
+  "../../packages/sun/src/assets/sun_surface.png": {
+    "file": "assets/sun_surface-WDupGwzr.png",
+    "src": "../../packages/sun/src/assets/sun_surface.png"
+  },
+  "index.html": {
+    "file": "assets/index-D9JW0-_C.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "css": [
+      "assets/index-BuP4VIBA.css"
+    ],
+    "assets": [
+      "assets/sun_surface-WDupGwzr.png",
+      "assets/star_color_modified-KqxsXAXA.png",
+      "assets/sun_halo-DahE3Frz.png",
+      "assets/corona-BKbqBd5y.png",
+      "assets/solarflare-D_m4non6.png",
+      "assets/omega-asv8AuR_.png"
+    ]
+  },
+  "src/assets/omega.png": {
+    "file": "assets/omega-asv8AuR_.png",
+    "src": "src/assets/omega.png"
+  }
+}

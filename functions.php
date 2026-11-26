@@ -54,6 +54,7 @@ function xophz_magic_hat_setup() {
     // Register navigation menus
     register_nav_menus( array(
         'primary'  => __( 'Primary Menu', 'xophz-magic-hat' ),
+        'realms'   => __( 'Realms Menu', 'xophz-magic-hat' ),
         'footer_1' => __( 'Footer Menu 1 (Explore)', 'xophz-magic-hat' ),
         'footer_2' => __( 'Footer Menu 2 (Resources)', 'xophz-magic-hat' ),
         'footer_3' => __( 'Footer Menu 3 (Legal)', 'xophz-magic-hat' ),
@@ -189,6 +190,8 @@ add_action('init', 'xophz_magic_hat_create_default_menus');
 
 // Load Customizer Settings, AI Architect Engine, Header/Footer Engine & Page Layouts
 require_once get_template_directory() . '/inc/customizer.php';
+require_once get_template_directory() . '/inc/class-magic-hat-app-mode.php';
+Magic_Hat_App_Mode::init();
 require_once get_template_directory() . '/inc/class-magic-hat-connectors.php';
 Magic_Hat_Connectors::init();
 require_once get_template_directory() . '/inc/class-magic-hat-ai-architect.php';

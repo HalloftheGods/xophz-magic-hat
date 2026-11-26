@@ -5,6 +5,11 @@ All notable changes to the Xophz Magic Hat theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2026-11-26]
+
+### Added
+- Magic Hat App Mode (`inc/customizer/sections/section-app-mode.php`, `inc/class-magic-hat-app-mode.php`, `app-shell.php`, `functions.php`): Added Customizer `Site Mode` (`Classic` | `App`, default `Classic`) under Brand Settings > App Mode, registered the `realms` menu location, added `GET /wp-json/magic-hat/v1/resolve` with safe relative `restPath` validation, and added `app-shell.php` with SSR first paint, `window.__MAGIC_HAT__` boot JSON, dynamic PWA manifest (`/magic-hat-manifest.json`), and scoped service worker delivery (`/magic-hat-sw.js` with `Service-Worker-Allowed`).
+
 ## [2026-10-10]
 
 ### Security
