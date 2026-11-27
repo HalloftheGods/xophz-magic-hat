@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Full-Width Page Block Template (`templates/page-full-width.html`, `theme.json`)**: Registered `Full Width (No Title)` (`page-full-width`) custom template for pages using `mh-front-page-main` and `default` post-content layout so full-bleed subpages render at 100% width without the constrained title wrapper.
 
+### Changed
+- **Global Content & Page Layout Width (`theme.json`, `templates/page.html`, #7876)**: Widened `settings.layout.contentSize` from `840px` to `1280px` and `wideSize` from `1340px` to `1440px`, and added `align: "full"` to `<main>` and `wp:post-content` in `templates/page.html` so standard pages and sections are no longer clamped to `840px`.
+
 ### Fixed
 - **Default Contact menu placeholder removal (`functions.php`, #7869)**: Replaced placeholder `+1 (234) 567-890` and `hello@youmeos.com` items with `x@mycompassconsulting.com`.
 
