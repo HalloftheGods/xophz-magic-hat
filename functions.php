@@ -114,9 +114,7 @@ function xophz_magic_hat_create_default_menus() {
         'Contact' => array(
             'location' => 'footer_4',
             'custom_items' => array(
-                array('title' => 'hello@youmeos.com', 'url' => 'mailto:hello@youmeos.com'),
-                array('title' => '+1 (234) 567-890', 'url' => 'tel:+1234567890'),
-                array('title' => 'Support Desk', 'url' => '#'),
+                array('title' => 'x@mycompassconsulting.com', 'url' => 'mailto:x@mycompassconsulting.com'),
             ),
         ),
     );
