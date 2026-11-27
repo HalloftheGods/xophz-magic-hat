@@ -5,6 +5,11 @@ All notable changes to the Xophz Magic Hat theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2026-11-27]
+
+### Fixed
+- **Default Contact menu placeholder removal (`functions.php`, #7869)**: Replaced placeholder `+1 (234) 567-890` and `hello@youmeos.com` items with `x@mycompassconsulting.com`.
+
 ## [2026-11-26]
 
 ### Added
