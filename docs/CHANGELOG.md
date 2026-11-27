@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2026-11-27]
 
+### Added
+- **Full-Width Page Block Template (`templates/page-full-width.html`, `theme.json`)**: Registered `Full Width (No Title)` (`page-full-width`) custom template for pages using `mh-front-page-main` and `default` post-content layout so full-bleed subpages render at 100% width without the constrained title wrapper.
+
 ### Fixed
 - **Default Contact menu placeholder removal (`functions.php`, #7869)**: Replaced placeholder `+1 (234) 567-890` and `hello@youmeos.com` items with `x@mycompassconsulting.com`.
 

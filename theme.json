@@ -302,6 +302,11 @@
 			"name": "blank",
 			"postTypes": ["page", "post"],
 			"title": "Blank Canvas"
+		},
+		{
+			"name": "page-full-width",
+			"postTypes": ["page"],
+			"title": "Full Width (No Title)"
 		}
 	]
 }
