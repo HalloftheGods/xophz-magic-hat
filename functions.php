@@ -370,3 +370,7 @@ function xophz_magic_hat_gutenberg_palette() {
     }
 }
 add_action( 'after_setup_theme', 'xophz_magic_hat_gutenberg_palette' );
+
+// Self-hosted local fonts (GDPR: zero external Google Fonts requests)
+require_once get_template_directory() . '/inc/class-magic-hat-local-fonts.php';
+Magic_Hat_Local_Fonts::init();

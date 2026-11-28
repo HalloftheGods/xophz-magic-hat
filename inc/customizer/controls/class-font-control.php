@@ -65,14 +65,7 @@ if ( class_exists( 'WP_Customize_Control' ) && ! class_exists( 'Magic_Hat_Font_C
 							wrap.find('.mh-font-option').each(function() {
 								var fn = $(this).data('name');
 								$(this).css('font-family', '"' + fn + '", sans-serif');
-								families.push('family=' + fn.replace(/\s+/g, '+') + '&text=' + encodeURIComponent(fn));
 							});
-							
-							// Google Fonts allows multiple families. We split into chunks of 20.
-							for (var i = 0; i < families.length; i += 20) {
-								var chunk = families.slice(i, i + 20).join('&');
-								$('head').append('<link href="https://fonts.googleapis.com/css2?' + chunk + '&display=swap" rel="stylesheet">');
-							}
 						}
 					});
 
@@ -91,11 +84,8 @@ if ( class_exists( 'WP_Customize_Control' ) && ! class_exists( 'Magic_Hat_Font_C
 
 					$(document).on('click', function() { dropdown.hide(); });
 
-					function loadFullFont(name) {
-						var linkId = 'mh-full-font-' + name.replace(/\s+/g, '-').toLowerCase();
-						if ($('#' + linkId).length === 0) {
-							$('head').append('<link id="' + linkId + '" href="https://fonts.googleapis.com/css2?family=' + name.replace(/\s+/g, '+') + ':wght@300;400;500;600;700&display=swap" rel="stylesheet">');
-						}
+					function loadFullFont() {
+						// Local self-hosted fonts are loaded via Magic_Hat_Local_Fonts (zero external font CDN requests).
 					}
 				});
 			</script>

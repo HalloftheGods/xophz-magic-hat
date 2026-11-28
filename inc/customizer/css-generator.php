@@ -19,9 +19,7 @@ function xophz_magic_hat_customizer_css() {
 	$heading_weight = get_theme_mod( 'mh_heading_weight', '600' );
 	$heading_lh     = get_theme_mod( 'mh_heading_line_height', '1.2' );
 	
-	// Extract font name for Google Fonts API (e.g. "Space Grotesk, sans-serif" -> "Space Grotesk")
-	$font_name = trim( explode( ',', $font_family )[0] );
-	$font_url  = 'https://fonts.googleapis.com/css2?family=' . urlencode( $font_name ) . ':wght@300;400;500;600;700;800;900&display=swap';
+	// Self-hosted local fonts are enqueued via Magic_Hat_Local_Fonts (zero external font CDN requests).
 	
 	// Fetch Colors from canonical definitions
 	$color_defs = mh_get_color_definitions();
@@ -37,8 +35,6 @@ function xophz_magic_hat_customizer_css() {
 	$server_daylight      = number_format( $server_ratio * 100, 2, '.', '' ) . '%';
 	?>
 	<style type="text/css">
-		@import url('<?php echo esc_url( $font_url ); ?>');
-
 		:root, html[data-theme="light"] {
 			--mh-font-family: <?php echo esc_attr( $font_family ); ?>;
 			--mh-font-heading: <?php echo esc_attr( $font_family ); ?>;

@@ -1048,19 +1048,6 @@ if ( ! isset( $_GET['magic_hat_stylebook'] ) || $_GET['magic_hat_stylebook'] !==
 				if ( pCustomize('mh_font_family') ) {
 					pCustomize('mh_font_family').bind(function(val) {
 						if (!val) return;
-						var fontName = val.split(',')[0].trim();
-						var linkId = 'mh-preview-google-font';
-						var link = document.getElementById(linkId);
-						var fontUrl = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(fontName) + ':wght@300;400;500;600;700;800;900&display=swap';
-						if (!link) {
-							link = document.createElement('link');
-							link.id = linkId;
-							link.rel = 'stylesheet';
-							link.href = fontUrl;
-							document.head.appendChild(link);
-						} else {
-							link.href = fontUrl;
-						}
 						document.documentElement.style.setProperty('--mh-font-family', val);
 						document.documentElement.style.setProperty('--mh-font-heading', val);
 						document.documentElement.style.setProperty('--mh-font-body', val);

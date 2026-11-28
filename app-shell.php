@@ -23,7 +23,7 @@ $mh_realms = isset( $mh_boot['menus']['realms'] ) && is_array( $mh_boot['menus']
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="theme-color" content="#07080D">
 	<link rel="manifest" href="<?php echo esc_url( $mh_boot['manifestUrl'] ); ?>">
-	<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() . '/assets/css/local-fonts.css' ); ?>">
 	<?php wp_head(); ?>
 	<?php foreach ( $mh_assets['css'] as $mh_css_url ) : ?>
 		<link rel="stylesheet" href="<?php echo esc_url( $mh_css_url ); ?>">

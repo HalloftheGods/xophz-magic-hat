@@ -764,19 +764,10 @@
 			} );
 		} );
 
-		// Live Preview: Typography settings
+		// Live Preview: Typography settings (self-hosted local fonts only)
 		wp.customize( 'mh_font_family', function( value ) {
 			value.bind( function( newFont ) {
 				if ( ! newFont ) return;
-				var fontName = newFont.split(',')[0].trim();
-				var linkId = 'mh-preview-google-font';
-				var $link = $( '#' + linkId );
-				var fontUrl = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(fontName) + ':wght@300;400;500;600;700;800;900&display=swap';
-				if ( ! $link.length ) {
-					$( 'head' ).append( '<link id="' + linkId + '" rel="stylesheet" href="' + fontUrl + '">' );
-				} else {
-					$link.attr( 'href', fontUrl );
-				}
 				document.documentElement.style.setProperty( '--mh-font-family', newFont );
 				document.documentElement.style.setProperty( '--mh-font-heading', newFont );
 				document.documentElement.style.setProperty( '--mh-font-body', newFont );
