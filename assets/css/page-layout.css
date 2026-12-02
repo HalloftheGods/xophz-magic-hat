@@ -33,6 +33,10 @@
     padding: 0;
   }
 
+  .woocommerce-page .mh-content-container.mh-layout-no_sidebar {
+    padding: 40px 24px;
+  }
+
   /* 2. Left Sidebar Layout */
   .mh-content-container.mh-layout-left_sidebar {
     grid-template-columns: var(--mh-sidebar-width, 280px) minmax(0, 1fr);
@@ -100,6 +104,10 @@
   .mh-content-container.mh-layout-no_sidebar {
     display: block;
     padding: 0;
+  }
+
+  .woocommerce-page .mh-content-container.mh-layout-no_sidebar {
+    padding: 24px 16px;
   }
 
   /* Main content renders first on mobile */

@@ -5,6 +5,11 @@ All notable changes to the Xophz Magic Hat theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2026-12-01]
+
+### Fixed
+- **Root Horizontal Padding for Block & WooCommerce Pages (`theme.json`, `templates/page.html`, `assets/css/page-layout.css`, #7924)**: Defined `styles.spacing.padding` (`left`/`right: clamp(1rem, 4vw, 2rem)`) in `theme.json` so `useRootPaddingAwareAlignments: true` populates `--wp--style--root--padding-left/right` on `.has-global-padding` across standard and WooCommerce block templates (`page-cart`, `page-checkout`, `archive-product`, `single-product`) while keeping `alignfull` sections edge-to-edge; removed redundant `width:100%` from `<main>` in `templates/page.html`; restored container padding for classic `.woocommerce-page .mh-content-container.mh-layout-no_sidebar`.
+
 ## [2026-11-27]
 
 ### Added
