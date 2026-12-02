@@ -142,7 +142,7 @@
   position: absolute;
   top: 100%;
   left: -12px;
-  min-width: 200px;
+  min-width: 220px;
   background: var(--mh-color-main, #ffffff);
   border: 1px solid var(--mh-color-border-muted, #e2e8f0);
   border-radius: 8px;
@@ -150,20 +150,33 @@
   padding: 6px 0;
   list-style: none;
   margin: 8px 0 0;
-  display: none;
+  display: flex;
   flex-direction: column;
   z-index: 1000;
+  visibility: hidden;
   opacity: 0;
   transform: translateY(6px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
   pointer-events: none;
+  transition: opacity 0.18s ease 0.22s, transform 0.18s ease 0.22s, visibility 0s linear 0.4s;
 }
 
-.mh-nav-menu li:hover > ul.sub-menu {
-  display: flex;
+/* Invisible hover bridge covering the gap between parent item and submenu */
+.mh-nav-menu ul.sub-menu::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: -12px;
+  right: -12px;
+  height: 16px;
+}
+
+.mh-nav-menu li:hover > ul.sub-menu,
+.mh-nav-menu li:focus-within > ul.sub-menu {
+  visibility: visible;
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
+  transition: opacity 0.15s ease 0s, transform 0.15s ease 0s, visibility 0s linear 0s;
 }
 
 .mh-nav-menu ul.sub-menu li a {
