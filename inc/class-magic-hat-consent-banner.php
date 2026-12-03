@@ -100,6 +100,29 @@ class Magic_Hat_Consent_Banner {
 	}
 
 	/**
+	 * Resolve a published policy page URL without emitting broken 404 links.
+	 *
+	 * @param string $slug             Page slug to look up when needed.
+	 * @param bool   $check_wp_privacy Whether to check WordPress get_privacy_policy_url() first.
+	 * @return string
+	 */
+	private static function resolve_policy_url( string $slug, bool $check_wp_privacy = false ): string {
+		if ( $check_wp_privacy && function_exists( 'get_privacy_policy_url' ) ) {
+			$wp_privacy_url = (string) get_privacy_policy_url();
+			if ( '' !== $wp_privacy_url ) {
+				return $wp_privacy_url;
+			}
+		}
+
+		$page = get_page_by_path( $slug );
+		if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
+			return (string) get_permalink( $page );
+		}
+
+		return '';
+	}
+
+	/**
 	 * Render accessible opt-in cookie consent dialog in footer.
 	 */
 	public static function render_banner(): void {
@@ -108,8 +131,10 @@ class Magic_Hat_Consent_Banner {
 		}
 
 		$decided_class = self::has_decision_cookie() ? ' is-hidden' : '';
-		$privacy_url   = esc_url( home_url( '/privacy-policy/' ) );
-		$cookie_url    = esc_url( home_url( '/cookie-policy/' ) );
+		$privacy_url   = (string) apply_filters( 'magic_hat_privacy_policy_url', self::resolve_policy_url( 'privacy-policy', true ) );
+		$cookie_url    = (string) apply_filters( 'magic_hat_cookie_policy_url', self::resolve_policy_url( 'cookie-policy', false ) );
+		$has_privacy   = '' !== $privacy_url;
+		$has_cookie    = '' !== $cookie_url;
 		?>
 		<aside
 			id="mh-consent-banner"
@@ -123,7 +148,13 @@ class Magic_Hat_Consent_Banner {
 					<h2 id="mh-consent-title" class="mh-consent-title">Privacy &amp; Cookie Preferences</h2>
 					<p class="mh-consent-copy">
 						We use essential cookies to keep this site working. Optional analytics and marketing scripts stay off unless you choose to allow them.
-						Read our <a href="<?php echo $privacy_url; ?>">Privacy Policy</a> and <a href="<?php echo $cookie_url; ?>">Cookie Policy</a>.
+						<?php if ( $has_privacy && $has_cookie ) : ?>
+							Read our <a href="<?php echo esc_url( $privacy_url ); ?>">Privacy Policy</a> and <a href="<?php echo esc_url( $cookie_url ); ?>">Cookie Policy</a>.
+						<?php elseif ( $has_privacy ) : ?>
+							Read our <a href="<?php echo esc_url( $privacy_url ); ?>">Privacy Policy</a>.
+						<?php elseif ( $has_cookie ) : ?>
+							Read our <a href="<?php echo esc_url( $cookie_url ); ?>">Cookie Policy</a>.
+						<?php endif; ?>
 					</p>
 					<p id="mh-consent-gpc" class="mh-consent-gpc is-hidden">
 						Global Privacy Control (GPC) signal detected: optional analytics and marketing remain disabled.

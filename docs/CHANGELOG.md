@@ -5,6 +5,11 @@ All notable changes to the Xophz Magic Hat theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2026-12-03]
+
+### Fixed
+- **Consent Banner Policy Link Guard (`inc/class-magic-hat-consent-banner.php`)**: Guarded Privacy Policy and Cookie Policy link rendering via `resolve_policy_url()` (`get_privacy_policy_url()` and published `get_page_by_path()` checks with `magic_hat_privacy_policy_url` / `magic_hat_cookie_policy_url` filters) so unpublished or missing policy pages no longer emit 404 hrefs in the site footer.
+
 ## [2026-12-01]
 
 ### Fixed
