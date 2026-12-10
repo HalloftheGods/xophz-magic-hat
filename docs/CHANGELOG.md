@@ -5,6 +5,11 @@ All notable changes to the Xophz Magic Hat theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2026-12-10]
+
+### Added
+- **Multi-Level Submenu Support (`inc/header-footer.php`, `assets/css/header-footer.css`)**: Raised header/mobile nav depth from `2` to `4` (including recursive submenu rendering in `mh_render_split_nav_items()`), raised footer column nav depth from `1` to `3`, and added desktop level 2+ flyout positioning (with horizontal hover bridge, right-chevron indicator, and right-edge viewport flip), nested mobile drawer indentation, and nested footer sub-list styling so sub-child categories are navigable by users and crawlable by search engines.
+
 ## [2026-12-03]
 
 ### Fixed

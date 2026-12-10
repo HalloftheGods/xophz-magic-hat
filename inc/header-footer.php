@@ -103,7 +103,7 @@ function mh_render_nav_items( $menu_id_setting = 0, $is_mobile = false ) {
 		'container'       => false,
 		'menu_class'      => $is_mobile ? 'mh-mobile-menu-list' : 'mh-nav-menu',
 		'fallback_cb'     => 'mh_default_nav_fallback',
-		'depth'           => 2,
+		'depth'           => 4,
 	);
 
 	if ( ! empty( $menu_id_setting ) && $menu_id_setting !== '_primary' && is_nav_menu( $menu_id_setting ) ) {
@@ -147,21 +147,37 @@ function mh_render_split_nav_items( $part = 'left', $menu_id_setting = 0 ) {
 		return;
 	}
 
-	// Filter top-level items
-	$top_items = array();
+	// Group items by parent for recursive submenu rendering (up to 4 levels deep).
+	$by_parent = array();
 	foreach ( $items as $item ) {
-		if ( empty( $item->menu_item_parent ) ) {
-			$top_items[] = $item;
+		$pid = (int) $item->menu_item_parent;
+		if ( ! isset( $by_parent[ $pid ] ) ) {
+			$by_parent[ $pid ] = array();
 		}
+		$by_parent[ $pid ][] = $item;
 	}
 
-	$half = (int) ceil( count( $top_items ) / 2 );
-	$slice = ( $part === 'left' ) ? array_slice( $top_items, 0, $half ) : array_slice( $top_items, $half );
+	$top_items = isset( $by_parent[0] ) ? $by_parent[0] : array();
+	$half      = (int) ceil( count( $top_items ) / 2 );
+	$slice     = ( $part === 'left' ) ? array_slice( $top_items, 0, $half ) : array_slice( $top_items, $half );
+
+	$render_branch = function ( $branch_items, $depth ) use ( &$render_branch, $by_parent ) {
+		foreach ( $branch_items as $item ) {
+			$id           = (int) $item->ID;
+			$has_children = $depth < 4 && ! empty( $by_parent[ $id ] );
+			$li_class     = $has_children ? ' class="menu-item menu-item-has-children"' : ' class="menu-item"';
+			echo '<li' . $li_class . '><a href="' . esc_url( $item->url ) . '">' . esc_html( $item->title ) . '</a>';
+			if ( $has_children ) {
+				echo '<ul class="sub-menu">';
+				$render_branch( $by_parent[ $id ], $depth + 1 );
+				echo '</ul>';
+			}
+			echo '</li>';
+		}
+	};
 
 	echo '<ul class="mh-nav-menu">';
-	foreach ( $slice as $item ) {
-		echo '<li><a href="' . esc_url( $item->url ) . '">' . esc_html( $item->title ) . '</a></li>';
-	}
+	$render_branch( $slice, 1 );
 	echo '</ul>';
 }
 
@@ -173,7 +189,7 @@ function mh_render_split_nav_items( $part = 'left', $menu_id_setting = 0 ) {
  */
 function mh_render_footer_nav_menu( $menu_setting = '_footer_1', $args = array() ) {
 	$menu_class = isset( $args['menu_class'] ) ? $args['menu_class'] : 'mh-inline-menu';
-	$depth      = isset( $args['depth'] ) ? (int) $args['depth'] : 1;
+	$depth      = isset( $args['depth'] ) ? (int) $args['depth'] : 3;
 	$container  = isset( $args['container'] ) ? $args['container'] : false;
 	$fallback   = isset( $args['fallback_cb'] ) ? $args['fallback_cb'] : false;
 
@@ -1136,7 +1152,7 @@ function mh_render_footer_markup() {
 										},
 									) );
 								} elseif ( has_nav_menu( $loc_slug ) ) {
-									wp_nav_menu( array( 'theme_location' => $loc_slug, 'container' => false, 'menu_class' => 'mh-footer-menu-list', 'depth' => 1, 'fallback_cb' => false ) );
+									wp_nav_menu( array( 'theme_location' => $loc_slug, 'container' => false, 'menu_class' => 'mh-footer-menu-list', 'depth' => 3, 'fallback_cb' => false ) );
 								} else {
 									echo '<ul class="mh-footer-menu-list">';
 									echo '<li><a href="#about">' . esc_html__( 'About', 'xophz-magic-hat' ) . '</a></li>';
@@ -1791,7 +1807,7 @@ function mh_render_footer_markup() {
 										'container'      => false,
 										'menu_class'     => 'mh-footer-menu-list',
 										'fallback_cb'    => false,
-										'depth'          => 1,
+										'depth'          => 3,
 									) );
 								} else {
 									echo '<ul class="mh-footer-menu-list">';

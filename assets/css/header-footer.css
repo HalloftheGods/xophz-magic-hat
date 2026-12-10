@@ -191,6 +191,61 @@
   color: var(--mh-color-brand-base, #2563eb);
 }
 
+/* Multi-level flyout submenus (level 2+: e.g. Shop > Books > Coloring) */
+.mh-nav-menu ul.sub-menu li.menu-item-has-children > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mh-nav-menu ul.sub-menu li.menu-item-has-children > a::after {
+  content: "\203A";
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+.mh-nav-menu ul.sub-menu ul.sub-menu {
+  top: -6px;
+  left: calc(100% + 6px);
+  margin: 0;
+  transform: translateX(6px);
+}
+
+/* Horizontal hover bridge between parent item and nested flyout */
+.mh-nav-menu ul.sub-menu ul.sub-menu::before {
+  top: -6px;
+  bottom: -6px;
+  left: -12px;
+  right: auto;
+  width: 14px;
+  height: auto;
+}
+
+.mh-nav-menu ul.sub-menu li:hover > ul.sub-menu,
+.mh-nav-menu ul.sub-menu li:focus-within > ul.sub-menu {
+  transform: translateX(0);
+}
+
+/* Keep right-edge flyouts inside the viewport */
+.mh-nav-menu > li:last-child ul.sub-menu ul.sub-menu {
+  left: auto;
+  right: calc(100% + 6px);
+  transform: translateX(-6px);
+}
+
+.mh-nav-menu > li:last-child ul.sub-menu ul.sub-menu::before {
+  left: auto;
+  right: -12px;
+}
+
+.mh-nav-menu > li:last-child ul.sub-menu li:hover > ul.sub-menu,
+.mh-nav-menu > li:last-child ul.sub-menu li:focus-within > ul.sub-menu {
+  transform: translateX(0);
+}
+
 /* Right Actions & CTA */
 .mh-header-right-actions,
 .mh-minimal-actions {
@@ -1122,6 +1177,28 @@
   color: var(--mh-color-brand-base, #2563eb);
 }
 
+.mh-mobile-menu-list ul.sub-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mh-mobile-menu-list ul.sub-menu a {
+  padding-left: 38px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mh-mobile-menu-list ul.sub-menu ul.sub-menu a {
+  padding-left: 54px;
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+.mh-mobile-menu-list ul.sub-menu ul.sub-menu ul.sub-menu a {
+  padding-left: 68px;
+}
+
 .mh-mobile-nav-footer {
   padding: 20px 24px;
   border-top: 1px solid var(--mh-color-border-muted, #e2e8f0);
@@ -1255,6 +1332,22 @@
 
 .mh-footer-menu-list a:hover {
   color: var(--mh-color-brand-base, #2563eb);
+}
+
+.mh-footer-menu-list ul.sub-menu {
+  list-style: none;
+  margin: 6px 0 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--mh-color-border-muted, rgba(148, 163, 184, 0.28));
+}
+
+.mh-footer-menu-list ul.sub-menu li {
+  margin-bottom: 6px;
+}
+
+.mh-footer-menu-list ul.sub-menu a {
+  font-size: 12.5px;
+  opacity: 0.9;
 }
 
 /* Centered Minimal Footer */
