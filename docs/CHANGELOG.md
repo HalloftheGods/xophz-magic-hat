@@ -5,6 +5,11 @@ All notable changes to the Xophz Magic Hat theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2026-12-15]
+
+### Fixed
+- **Consent Banner Color Tokens (`assets/css/consent-banner.css`, #7977)**: Replaced stale undefined variables (`--mh-color-surface`, `--mh-color-text`, `--mh-color-accent`) with canonical Magic Hat tokens (`--mh-color-main`, `--mh-color-section`, `--mh-color-text-heading`, `--mh-color-text-main`, `--mh-color-text-inverse`, `--mh-color-cta-base`, `--mh-color-link`, `--mh-color-brand-base`, `--mh-color-border-base`), added dynamic WCAG button contrast (`color(from ... xyz)` and `contrast-color()`), themed preference checkboxes via `accent-color`, and enforced `44px` coarse touch targets so the cookie banner always matches each site's palette and remains readable.
+
 ## [2026-12-10]
 
 ### Added

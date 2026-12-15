@@ -1,7 +1,7 @@
 .mh-consent-banner {
   position: fixed;
   right: 16px;
-  bottom: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
   left: 16px;
   z-index: 99999;
   display: flex;
@@ -9,47 +9,50 @@
   pointer-events: none;
 }
 
-.mh-consent-banner.is-hidden {
-  display: none;
-}
+.mh-consent-banner.is-hidden,
+.mh-consent-banner .is-hidden { display: none; }
 
 .mh-consent-card {
   width: 100%;
   max-width: 720px;
   padding: 18px 20px;
   border-radius: 12px;
-  border: 1px solid var(--mh-color-border-muted, rgba(148, 163, 184, 0.35));
-  background: var(--mh-color-surface, #0f172a);
-  color: var(--mh-color-text, #f8fafc);
-  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.55);
+  border: 1px solid var(--mh-color-border-base, #e2e8f0);
+  border-top: 3px solid var(--mh-color-brand-base, #2563eb);
+  background: var(--mh-color-main, #ffffff);
+  color: var(--mh-color-text-main, #334155);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
   pointer-events: auto;
-  font-family: var(--mh-font-family, system-ui, -apple-system, sans-serif);
+  font-family: var(--mh-font-body, var(--mh-font-family, system-ui, -apple-system, sans-serif));
 }
 
 .mh-consent-title {
   margin: 0 0 6px;
   font-size: 1rem;
   font-weight: 700;
+  color: var(--mh-color-text-heading, #0f172a);
+  text-wrap: balance;
 }
 
 .mh-consent-copy {
-  margin: 0 0 10px;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  opacity: 0.9;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--mh-color-text-main, #334155);
+  text-wrap: pretty;
 }
 
-.mh-consent-copy a {
-  color: var(--mh-color-accent, #62c9ff);
-  text-decoration: underline;
-}
+.mh-consent-copy a { color: var(--mh-color-link, var(--mh-color-brand-base, #2563eb)); font-weight: 600; text-decoration: underline; }
+.mh-consent-copy a:hover { color: var(--mh-color-link-hover, var(--mh-color-brand-hover, #1d4ed8)); }
 
 .mh-consent-gpc {
   margin: 0 0 10px;
-  padding: 6px 10px;
+  padding: 8px 10px;
   border-radius: 6px;
   font-size: 0.8125rem;
-  background: rgba(98, 201, 255, 0.14);
+  background: var(--mh-color-brand-muted, #dbeafe);
+  color: var(--mh-color-text-heading, #0f172a);
+  border: 1px solid var(--mh-color-border-base, #e2e8f0);
 }
 
 .mh-consent-prefs {
@@ -58,7 +61,7 @@
   gap: 8px;
   margin-bottom: 12px;
   padding-top: 10px;
-  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  border-top: 1px solid var(--mh-color-border-muted, #e2e8f0);
 }
 
 .mh-consent-option {
@@ -66,8 +69,11 @@
   align-items: center;
   gap: 8px;
   font-size: 0.875rem;
+  color: var(--mh-color-text-main, #334155);
   cursor: pointer;
 }
+
+.mh-consent-option input[type="checkbox"] { accent-color: var(--mh-color-link, var(--mh-color-brand-base, #2563eb)); }
 
 .mh-consent-actions {
   display: flex;
@@ -82,20 +88,52 @@
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid var(--mh-color-border-muted, rgba(148, 163, 184, 0.45));
+  border: 1px solid var(--mh-color-border-base, #cbd5e1);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .mh-consent-btn-neutral {
-  background: var(--mh-color-accent, #62c9ff);
-  color: #020617;
+  --mh-consent-btn-bg: var(--mh-color-cta-base, var(--mh-color-brand-base, #2563eb));
+  background: var(--mh-consent-btn-bg);
+  color: var(--mh-color-text-inverse, #ffffff);
   border-color: transparent;
 }
 
-.mh-consent-btn-ghost {
-  background: transparent;
-  color: inherit;
+.mh-consent-btn-neutral:hover { background: var(--mh-color-cta-hover, var(--mh-color-brand-hover, #3b82f6)); }
+
+@supports (color: color(from red xyz x y z)) and (opacity: sign(1)) {
+  .mh-consent-btn-neutral {
+    --wcag-y-threshold: 0.17913;
+    --y: max(0, sign(var(--wcag-y-threshold) - y));
+    color: color(from var(--mh-consent-btn-bg) xyz calc(var(--y) * 0.9505) var(--y) calc(var(--y) * 1.089));
+  }
 }
 
-.mh-consent-banner .is-hidden {
-  display: none;
+@supports (color: contrast-color(red)) {
+  .mh-consent-btn-neutral { color: contrast-color(var(--mh-consent-btn-bg)); }
+}
+
+.mh-consent-btn-ghost {
+  background: var(--mh-color-section, #f8fafc);
+  color: var(--mh-color-text-heading, #0f172a);
+  border-color: var(--mh-color-border-base, #cbd5e1);
+}
+
+.mh-consent-btn-ghost:hover {
+  background: var(--mh-color-brand-muted, #dbeafe);
+  border-color: var(--mh-color-border-hover, #94a3b8);
+}
+
+.mh-consent-btn:focus-visible,
+.mh-consent-option input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--mh-color-border-focus, var(--mh-color-brand-base, #2563eb));
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .mh-consent-btn,
+  .mh-consent-option {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
 }
