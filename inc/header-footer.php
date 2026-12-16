@@ -1849,16 +1849,8 @@ function mh_render_footer_markup() {
  * Output Social Icons for Footer
  */
 function mh_render_footer_social_icons() {
-	$networks = array(
-		'facebook'  => array( 'label' => 'Facebook', 'icon' => 'facebook' ),
-		'twitter'   => array( 'label' => 'Twitter', 'icon' => 'twitter' ),
-		'instagram' => array( 'label' => 'Instagram', 'icon' => 'instagram' ),
-		'linkedin'  => array( 'label' => 'LinkedIn', 'icon' => 'linkedin' ),
-		'youtube'   => array( 'label' => 'YouTube', 'icon' => 'youtube' ),
-		'github'    => array( 'label' => 'GitHub', 'icon' => 'admin-generic' ),
-	);
-
-	$found = array();
+	$networks = function_exists( 'mh_get_social_networks' ) ? mh_get_social_networks() : array();
+	$found    = array();
 	foreach ( $networks as $key => $info ) {
 		$url = get_theme_mod( 'mh_social_' . $key );
 		if ( ! empty( $url ) ) {
@@ -1872,8 +1864,8 @@ function mh_render_footer_social_icons() {
 
 	echo '<div class="mh-footer-social-wrap">';
 	foreach ( $found as $key => $data ) {
-		echo '<a href="' . esc_url( $data['url'] ) . '" target="_blank" rel="noopener noreferrer" class="mh-social-btn mh-social-' . esc_attr( $key ) . '" aria-label="' . esc_attr( $data['info']['label'] ) . '">';
-		echo '<span class="dashicons dashicons-' . esc_attr( $data['info']['icon'] ) . '"></span>';
+		echo '<a href="' . esc_url( $data['url'] ) . '" target="_blank" rel="noopener noreferrer" class="mh-social-btn mh-social-' . esc_attr( $key ) . '" aria-label="' . esc_attr( $data['info']['label'] ) . '" title="' . esc_attr( $data['info']['label'] ) . '">';
+		echo $data['info']['svg'];
 		echo '</a>';
 	}
 	echo '</div>';

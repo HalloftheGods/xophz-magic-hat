@@ -195,6 +195,7 @@ Magic_Hat_Connectors::init();
 require_once get_template_directory() . '/inc/class-magic-hat-consent-banner.php';
 Magic_Hat_Consent_Banner::init();
 require_once get_template_directory() . '/inc/class-magic-hat-ai-architect.php';
+require_once get_template_directory() . '/inc/social-networks.php';
 require_once get_template_directory() . '/inc/header-footer.php';
 require_once get_template_directory() . '/inc/hero.php';
 require_once get_template_directory() . '/inc/page-layout.php';

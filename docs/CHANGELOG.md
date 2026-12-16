@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2026-12-15]
 
+### Added
+- **Social Network SVG Registry & Expanded Platforms (`inc/social-networks.php`, `functions.php`, `inc/header-footer.php`, `inc/customizer/sections/section-footer.php`, `assets/css/header-footer.css`, #7984)**: Added a canonical `mh_get_social_networks()` registry with crisp inline SVG brand icons for **Nextdoor**, **Yelp**, **Google Maps**, **TikTok**, and **X (Twitter)** alongside Facebook, Instagram, LinkedIn, YouTube, and GitHub; replaced legacy footer Dashicons and duplicated inline Customizer SVGs, wired `mh_get_social_theme_mod_keys()` into selective refresh, and enforced `44px` coarse-pointer touch targets on footer social buttons.
+
 ### Fixed
 - **Consent Banner Color Tokens (`assets/css/consent-banner.css`, #7977)**: Replaced stale undefined variables (`--mh-color-surface`, `--mh-color-text`, `--mh-color-accent`) with canonical Magic Hat tokens (`--mh-color-main`, `--mh-color-section`, `--mh-color-text-heading`, `--mh-color-text-main`, `--mh-color-text-inverse`, `--mh-color-cta-base`, `--mh-color-link`, `--mh-color-brand-base`, `--mh-color-border-base`), added dynamic WCAG button contrast (`color(from ... xyz)` and `contrast-color()`), themed preference checkboxes via `accent-color`, and enforced `44px` coarse touch targets so the cookie banner always matches each site's palette and remains readable.
 

@@ -397,7 +397,8 @@
   width: 24px;
   height: 24px;
 }
-.mh-utility-right .mh-social-btn .dashicons {
+.mh-utility-right .mh-social-btn .dashicons,
+.mh-utility-right .mh-social-btn svg {
   font-size: 14px;
   width: 14px;
   height: 14px;
@@ -1406,6 +1407,7 @@
 /* Social Icons */
 .mh-footer-social-wrap {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-top: 12px;
@@ -1415,19 +1417,40 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
+  border: 1px solid var(--mh-color-border-base, rgba(15, 23, 42, 0.14));
   background: color-mix(in srgb, var(--mh-color-text-main, #000000) 6%, transparent);
   color: inherit;
   text-decoration: none;
   transition: all 0.15s ease;
 }
 
-.mh-social-btn:hover {
+.mh-social-btn svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.mh-social-btn:hover,
+.mh-social-btn:focus-visible {
   background: var(--mh-color-brand-base, #2563eb);
+  border-color: transparent;
   color: var(--mh-color-text-inverse, #ffffff);
   transform: translateY(-2px);
+}
+
+.mh-social-btn:focus-visible {
+  outline: 2px solid var(--mh-color-text-heading, #0f172a);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .mh-footer-social-wrap .mh-social-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 /* Bottom Bar */

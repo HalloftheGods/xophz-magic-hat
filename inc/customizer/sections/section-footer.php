@@ -171,16 +171,9 @@ function mh_register_footer_section( $wp_customize ) {
 	) );
 
 	// Social Links
-	$social_networks = array(
-		'facebook'  => 'Facebook',
-		'twitter'   => 'Twitter (X)',
-		'instagram' => 'Instagram',
-		'linkedin'  => 'LinkedIn',
-		'youtube'   => 'YouTube',
-		'github'    => 'GitHub',
-	);
+	$social_networks = function_exists( 'mh_get_social_networks' ) ? mh_get_social_networks() : array();
 
-	foreach ( $social_networks as $key => $label ) {
+	foreach ( $social_networks as $key => $info ) {
 		$wp_customize->add_setting( 'mh_social_' . $key, array(
 			'default'           => '',
 			'sanitize_callback' => 'esc_url_raw',
@@ -188,7 +181,7 @@ function mh_register_footer_section( $wp_customize ) {
 		) );
 
 		$wp_customize->add_control( 'mh_social_' . $key, array(
-			'label'       => sprintf( __( '%s URL', 'xophz-magic-hat' ), $label ),
+			'label'       => sprintf( __( '%s URL', 'xophz-magic-hat' ), $info['label'] ),
 			'section'     => 'magic_hat_footer',
 			'type'        => 'url',
 		) );
@@ -391,36 +384,33 @@ function mh_register_footer_section( $wp_customize ) {
 		// Footer Partial
 		$wp_customize->selective_refresh->add_partial( 'mh_footer_partial', array(
 			'selector'            => '#mw-footer',
-			'settings'            => array(
-				'mh_footer_layout',
-				'mh_footer_brand_display',
-				'mh_footer_logo_height',
-				'mh_footer_bg',
-				'mh_footer_show_menus',
-				'mh_footer_menu',
-				'mh_footer_copyright_text',
-				'mh_footer_statement_badge',
-				'mh_footer_statement_title',
-				'mh_footer_statement_cta_text',
-				'mh_footer_statement_cta_url',
-				'mh_footer_newsletter_title',
-				'mh_footer_newsletter_desc',
-				'mh_footer_newsletter_btn_text',
-				'mh_footer_cli_command',
-				'mh_footer_manifesto_quote',
-				'mh_footer_manifesto_author',
-				'mh_footer_status_text',
-				'mh_footer_status_url',
-				'mh_footer_podcast_title',
-				'mh_social_facebook',
-				'mh_social_twitter',
-				'mh_social_instagram',
-				'mh_social_linkedin',
-				'mh_social_youtube',
-				'mh_social_github',
-				'blogname',
-				'blogdescription',
-				'custom_logo',
+			'settings'            => array_merge(
+				array(
+					'mh_footer_layout',
+					'mh_footer_brand_display',
+					'mh_footer_logo_height',
+					'mh_footer_bg',
+					'mh_footer_show_menus',
+					'mh_footer_menu',
+					'mh_footer_copyright_text',
+					'mh_footer_statement_badge',
+					'mh_footer_statement_title',
+					'mh_footer_statement_cta_text',
+					'mh_footer_statement_cta_url',
+					'mh_footer_newsletter_title',
+					'mh_footer_newsletter_desc',
+					'mh_footer_newsletter_btn_text',
+					'mh_footer_cli_command',
+					'mh_footer_manifesto_quote',
+					'mh_footer_manifesto_author',
+					'mh_footer_status_text',
+					'mh_footer_status_url',
+					'mh_footer_podcast_title',
+					'blogname',
+					'blogdescription',
+					'custom_logo',
+				),
+				function_exists( 'mh_get_social_theme_mod_keys' ) ? mh_get_social_theme_mod_keys() : array()
 			),
 			'container_inclusive' => true,
 			'render_callback'     => 'mh_render_footer_markup',
@@ -454,31 +444,9 @@ function mh_render_footer_bottom() {
 	echo wp_kses_post( $copyright_text );
 	echo '</div>';
 
-	$social_networks = array(
-		'facebook'  => '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>',
-		'twitter'   => '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>',
-		'instagram' => '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>',
-		'linkedin'  => '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>',
-		'youtube'   => '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>',
-		'github'    => '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>',
-	);
-	
-	$has_social = false;
-	ob_start();
-	echo '<div class="mh-social-links" style="display: flex; gap: 15px; align-items: center;">';
-	foreach ( $social_networks as $key => $svg ) {
-		$url = get_theme_mod( 'mh_social_' . $key );
-		if ( ! empty( $url ) ) {
-			$has_social = true;
-			echo '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.6); transition: color 0.2s;" onmouseover="this.style.color=\'#62c9ff\'" onmouseout="this.style.color=\'rgba(255,255,255,0.6)\'" aria-label="' . esc_attr( ucfirst( $key ) ) . '">' . $svg . '</a>';
-		}
-	}
-	echo '</div>';
-	$social_html = ob_get_clean();
-	
 	echo '<div class="mh-social-links-wrapper">';
-	if ( $has_social ) {
-		echo $social_html;
+	if ( function_exists( 'mh_render_footer_social_icons' ) ) {
+		mh_render_footer_social_icons();
 	}
 	echo '</div>';
 }
