@@ -191,6 +191,11 @@
 			"units": ["%", "px", "em", "rem", "vh", "vw"],
 			"spacingSizes": [
 				{
+					"name": "0",
+					"size": "0px",
+					"slug": "0"
+				},
+				{
 					"name": "1",
 					"size": "0.25rem",
 					"slug": "1"
@@ -211,6 +216,11 @@
 					"slug": "4"
 				},
 				{
+					"name": "5",
+					"size": "1.25rem",
+					"slug": "5"
+				},
+				{
 					"name": "6",
 					"size": "1.5rem",
 					"slug": "6"
@@ -219,6 +229,11 @@
 					"name": "8",
 					"size": "2rem",
 					"slug": "8"
+				},
+				{
+					"name": "10",
+					"size": "2.5rem",
+					"slug": "10"
 				},
 				{
 					"name": "12",

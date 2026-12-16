@@ -53,12 +53,15 @@
   --mh-text-4xl: 2.25rem;
 
   /* 8. Spacing */
+  --mh-spacing-0: 0;
   --mh-spacing-1: 0.25rem;
   --mh-spacing-2: 0.5rem;
   --mh-spacing-3: 0.75rem;
   --mh-spacing-4: 1rem;
+  --mh-spacing-5: 1.25rem;
   --mh-spacing-6: 1.5rem;
   --mh-spacing-8: 2rem;
+  --mh-spacing-10: 2.5rem;
   --mh-spacing-12: 3rem;
 
   /* 9. Glassmorphism */
