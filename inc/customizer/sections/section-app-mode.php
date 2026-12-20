@@ -13,30 +13,53 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Return true when HoG App Mode is unlocked for the current site.
+ *
+ * Restricted to hallofthegods.com (and local development hosts) for now.
+ *
+ * @return bool
+ */
+function mh_is_app_mode_unlocked() {
+	$host          = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	$is_hog_domain = in_array( $host, array( 'hallofthegods.com', 'www.hallofthegods.com' ), true );
+	$is_local_env  = function_exists( 'wp_get_environment_type' )
+		&& in_array( wp_get_environment_type(), array( 'local', 'development' ), true );
+	$is_local_host = in_array( $host, array( 'localhost', '127.0.0.1', 'mycompass' ), true );
+	$is_unlocked   = $is_hog_domain || $is_local_env || $is_local_host;
+
+	return (bool) apply_filters( 'mh_app_mode_unlocked', $is_unlocked, $host );
+}
+
+/**
  * Sanitize the site mode setting to either 'classic' or 'app'.
  *
  * @param mixed $value Raw Customizer value.
  * @return string
  */
 function mh_sanitize_site_mode( $value ) {
-	return 'app' === $value ? 'app' : 'classic';
+	$can_enable_app = mh_is_app_mode_unlocked() && 'app' === $value;
+	return $can_enable_app ? 'app' : 'classic';
 }
 
 /**
- * Return true when Magic Hat App mode is enabled.
+ * Return true when Magic Hat App mode is unlocked and enabled.
  *
  * @return bool
  */
 function mh_is_app_mode() {
-	return 'app' === get_theme_mod( 'mh_site_mode', 'classic' );
+	return mh_is_app_mode_unlocked() && 'app' === get_theme_mod( 'mh_site_mode', 'classic' );
 }
 
 /**
- * Register the App Mode section under Brand Settings.
+ * Register the App Mode section under Brand Settings when unlocked.
  *
  * @param WP_Customize_Manager $wp_customize Customizer manager instance.
  */
 function mh_register_app_mode_section( $wp_customize ) {
+	if ( ! mh_is_app_mode_unlocked() ) {
+		return;
+	}
+
 	$wp_customize->add_section(
 		'magic_hat_app_mode',
 		array(

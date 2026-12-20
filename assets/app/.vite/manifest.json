@@ -20,12 +20,12 @@
     "src": "../../packages/sun/src/assets/sun_surface.png"
   },
   "index.html": {
-    "file": "assets/index-D9JW0-_C.js",
+    "file": "assets/index-W3EdSEcl.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "css": [
-      "assets/index-BuP4VIBA.css"
+      "assets/index-CxxqlxzP.css"
     ],
     "assets": [
       "assets/sun_surface-WDupGwzr.png",
@@ -33,11 +33,21 @@
       "assets/sun_halo-DahE3Frz.png",
       "assets/corona-BKbqBd5y.png",
       "assets/solarflare-D_m4non6.png",
-      "assets/omega-asv8AuR_.png"
+      "assets/omega-asv8AuR_.png",
+      "assets/circuit-metal-C-fwlVcp.jpg",
+      "assets/space-stars-BUBEMSqB.jpg"
     ]
+  },
+  "src/assets/circuit-metal.jpg": {
+    "file": "assets/circuit-metal-C-fwlVcp.jpg",
+    "src": "src/assets/circuit-metal.jpg"
   },
   "src/assets/omega.png": {
     "file": "assets/omega-asv8AuR_.png",
     "src": "src/assets/omega.png"
+  },
+  "src/assets/space-stars.jpg": {
+    "file": "assets/space-stars-BUBEMSqB.jpg",
+    "src": "src/assets/space-stars.jpg"
   }
 }

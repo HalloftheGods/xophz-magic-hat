@@ -15,10 +15,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Magic_Hat_App_Mode {
 
-	const REST_NAMESPACE   = 'magic-hat/v1';
-	const SAFE_REST_REGEX  = '/^[a-z0-9_-]+\/v\d+(?:\/[A-Za-z0-9_\-.\/]*)?(?:\?[^\s#]*)?$/';
-	const SW_SLUG          = 'magic-hat-sw.js';
-	const MANIFEST_SLUG    = 'magic-hat-manifest.json';
+	const REST_NAMESPACE       = 'magic-hat/v1';
+	const SAFE_REST_REGEX      = '/^[a-z0-9_-]+\/v\d+(?:\/[A-Za-z0-9_\-.\/]*)?(?:\?[^\s#]*)?$/';
+	const SW_SLUG              = 'magic-hat-sw.js';
+	const MANIFEST_SLUG        = 'magic-hat-manifest.json';
+	const PANEL_LAYOUT_META    = 'mh_panel_layout_v2';
+	const ALLOWED_DOCK_PANELS  = array( 'radio', 'navigation', 'discord', 'profile', 'shoutbox', 'events', 'vault' );
+	const ALLOWED_HOME_PANELS  = array( 'feed', 'forums', 'forge', 'scoreboard', 'parties', 'links' );
 
 	/**
 	 * Register WordPress hooks.
@@ -48,6 +51,251 @@ class Magic_Hat_App_Mode {
 					),
 				),
 			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/auth/login',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( __CLASS__, 'handle_login_request' ),
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					'username' => array(
+						'required'          => true,
+						'type'              => 'string',
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+					'password' => array(
+						'required' => true,
+						'type'     => 'string',
+					),
+					'remember' => array(
+						'required' => false,
+						'type'     => 'boolean',
+						'default'  => false,
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/auth/logout',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( __CLASS__, 'handle_logout_request' ),
+				'permission_callback' => 'is_user_logged_in',
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/layout',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( __CLASS__, 'handle_get_layout_request' ),
+					'permission_callback' => 'is_user_logged_in',
+				),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( __CLASS__, 'handle_save_layout_request' ),
+					'permission_callback' => 'is_user_logged_in',
+				),
+			)
+		);
+
+	}
+
+	/**
+	 * Sanitize a panel layout payload against allowed dock and home panel IDs.
+	 *
+	 * @param mixed $raw Candidate layout array.
+	 * @return array<string, mixed>|null
+	 */
+	public static function sanitize_panel_layout( $raw ) {
+		if ( ! is_array( $raw ) ) {
+			return null;
+		}
+
+		$seen_dock = array();
+		$left      = array();
+		$right     = array();
+
+		$raw_left = isset( $raw['left'] ) && is_array( $raw['left'] ) ? $raw['left'] : array();
+		foreach ( $raw_left as $item ) {
+			$id = sanitize_key( (string) $item );
+			if ( in_array( $id, self::ALLOWED_DOCK_PANELS, true ) && ! isset( $seen_dock[ $id ] ) ) {
+				$seen_dock[ $id ] = true;
+				$left[]           = $id;
+			}
+		}
+
+		$raw_right = isset( $raw['right'] ) && is_array( $raw['right'] ) ? $raw['right'] : array();
+		foreach ( $raw_right as $item ) {
+			$id = sanitize_key( (string) $item );
+			if ( in_array( $id, self::ALLOWED_DOCK_PANELS, true ) && ! isset( $seen_dock[ $id ] ) ) {
+				$seen_dock[ $id ] = true;
+				$right[]          = $id;
+			}
+		}
+
+		$seen_home = array();
+		$home      = array();
+		$raw_home  = isset( $raw['home'] ) && is_array( $raw['home'] ) ? $raw['home'] : array();
+		foreach ( $raw_home as $item ) {
+			$id = sanitize_key( (string) $item );
+			if ( in_array( $id, self::ALLOWED_HOME_PANELS, true ) && ! isset( $seen_home[ $id ] ) ) {
+				$seen_home[ $id ] = true;
+				$home[]           = $id;
+			}
+		}
+
+		return array(
+			'left'           => $left,
+			'right'          => $right,
+			'home'           => $home,
+			'onboardingDone' => ! empty( $raw['onboardingDone'] ),
+			'deckOpen'       => isset( $raw['deckOpen'] ) ? (bool) $raw['deckOpen'] : true,
+		);
+	}
+
+	/**
+	 * Read the logged-in user's persisted panel layout, or null if none is stored.
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	public static function read_user_panel_layout() {
+		if ( ! is_user_logged_in() ) {
+			return null;
+		}
+		$stored = get_user_meta( get_current_user_id(), self::PANEL_LAYOUT_META, true );
+		if ( ! is_array( $stored ) ) {
+			return null;
+		}
+		return self::sanitize_panel_layout( $stored );
+	}
+
+	/**
+	 * REST handler for GET /wp-json/magic-hat/v1/layout.
+	 *
+	 * @return WP_REST_Response
+	 */
+	public static function handle_get_layout_request() {
+		return new WP_REST_Response(
+			array(
+				'layout' => self::read_user_panel_layout(),
+			),
+			200
+		);
+	}
+
+	/**
+	 * REST handler for POST /wp-json/magic-hat/v1/layout.
+	 *
+	 * @param WP_REST_Request $request Incoming REST request.
+	 * @return WP_REST_Response
+	 */
+	public static function handle_save_layout_request( WP_REST_Request $request ) {
+		$params    = $request->get_json_params();
+		$candidate = is_array( $params ) && isset( $params['layout'] ) ? $params['layout'] : $params;
+		$sanitized = self::sanitize_panel_layout( $candidate );
+
+		if ( null === $sanitized ) {
+			return new WP_REST_Response(
+				array(
+					'code'    => 'magic_hat_invalid_layout',
+					'message' => 'A valid panel layout object is required.',
+				),
+				400
+			);
+		}
+
+		update_user_meta( get_current_user_id(), self::PANEL_LAYOUT_META, $sanitized );
+
+		return new WP_REST_Response(
+			array(
+				'saved'  => true,
+				'layout' => $sanitized,
+			),
+			200
+		);
+	}
+
+	/**
+	 * REST handler for POST /wp-json/magic-hat/v1/auth/login.
+	 * Authenticates a user in-place and returns the user payload plus a fresh REST nonce.
+	 *
+	 * @param WP_REST_Request $request Incoming REST request.
+	 * @return WP_REST_Response
+	 */
+	public static function handle_login_request( WP_REST_Request $request ) {
+		$username = trim( (string) $request->get_param( 'username' ) );
+		$password = (string) $request->get_param( 'password' );
+		$remember = (bool) $request->get_param( 'remember' );
+
+		if ( '' === $username || '' === $password ) {
+			return new WP_REST_Response(
+				array(
+					'code'    => 'magic_hat_missing_credentials',
+					'message' => 'Username and password are required.',
+				),
+				400
+			);
+		}
+
+		$user = wp_signon(
+			array(
+				'user_login'    => $username,
+				'user_password' => $password,
+				'remember'      => $remember,
+			),
+			is_ssl()
+		);
+
+		if ( is_wp_error( $user ) ) {
+			return new WP_REST_Response(
+				array(
+					'code'    => $user->get_error_code(),
+					'message' => wp_strip_all_tags( $user->get_error_message() ),
+				),
+				401
+			);
+		}
+
+		wp_set_current_user( $user->ID );
+
+		return new WP_REST_Response(
+			array(
+				'user'  => array(
+					'id'      => (int) $user->ID,
+					'name'    => $user->display_name ? $user->display_name : $user->user_login,
+					'avatar'  => (string) get_avatar_url( $user->ID, array( 'size' => 48 ) ),
+					'isAdmin' => user_can( $user, 'manage_options' ),
+				),
+				'nonce' => wp_create_nonce( 'wp_rest' ),
+			),
+			200
+		);
+	}
+
+	/**
+	 * REST handler for POST /wp-json/magic-hat/v1/auth/logout.
+	 * Clears the active WordPress session cookie and returns a guest REST nonce.
+	 *
+	 * @return WP_REST_Response
+	 */
+	public static function handle_logout_request() {
+		wp_logout();
+		wp_set_current_user( 0 );
+
+		return new WP_REST_Response(
+			array(
+				'ok'    => true,
+				'nonce' => wp_create_nonce( 'wp_rest' ),
+			),
+			200
 		);
 	}
 
@@ -149,6 +397,17 @@ class Magic_Hat_App_Mode {
 			);
 		}
 
+		// Client-side Hall SPA routes
+		if ( self::is_hall_spa_route( $relative ) ) {
+			return array(
+				'type'     => 'home',
+				'id'       => null,
+				'slug'     => $relative,
+				'title'    => (string) get_bloginfo( 'name' ),
+				'restPath' => 'wp/v2/pages',
+			);
+		}
+
 		// Forum board route: /board/<slug>
 		if ( preg_match( '#^board/([^/]+)$#', $relative, $matches ) && taxonomy_exists( 'cafeteria_board' ) ) {
 			$term = get_term_by( 'slug', sanitize_title( $matches[1] ), 'cafeteria_board' );
@@ -217,6 +476,52 @@ class Magic_Hat_App_Mode {
 	}
 
 	/**
+	 * Match client-side Hall SPA routes handled by apps/magic-hat-app.
+	 *
+	 * @param string $relative Site-relative path without leading/trailing slash.
+	 * @return bool
+	 */
+	public static function is_hall_spa_route( $relative ) {
+		$normalized = strtolower( trim( (string) $relative, '/' ) );
+		if ( '' === $normalized ) {
+			return false;
+		}
+		$static = array(
+			'forums',
+			'parties',
+			'parties/forge',
+			'realms',
+			'links',
+			'products',
+			'products/youmeos',
+			'products/compass',
+			'services',
+			'services/w4',
+			'services/blackbox',
+			'games',
+			'about',
+			'members',
+			'scoreboard',
+			'profile',
+		);
+		if ( in_array( $normalized, $static, true ) ) {
+			return true;
+		}
+		$patterns = array(
+			'#^forums/board/[1-9]\d*$#',
+			'#^forums/topic/[1-9]\d*$#',
+			'#^parties/[1-9]\d*$#',
+			'#^members/[1-9]\d*$#',
+		);
+		foreach ( $patterns as $pattern ) {
+			if ( 1 === preg_match( $pattern, $normalized ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Reject server-owned prefixes and static file paths.
 	 *
 	 * @param string $relative Site-relative path without leading/trailing slash.
@@ -256,6 +561,19 @@ class Magic_Hat_App_Mode {
 		if ( $req_path === $home_path . self::MANIFEST_SLUG ) {
 			self::serve_manifest( $home_path );
 			exit;
+		}
+
+		$relative = ( '/' !== $home_path && 0 === strpos( $req_path, $home_path ) )
+			? substr( $req_path, strlen( $home_path ) )
+			: ltrim( $req_path, '/' );
+		$relative = trim( $relative, '/' );
+
+		if ( is_404() && self::is_hall_spa_route( $relative ) ) {
+			global $wp_query;
+			if ( $wp_query instanceof WP_Query ) {
+				$wp_query->is_404 = false;
+			}
+			status_header( 200 );
 		}
 	}
 
@@ -324,7 +642,16 @@ class Magic_Hat_App_Mode {
 		}
 
 		$shell = get_template_directory() . '/app-shell.php';
-		return file_exists( $shell ) ? $shell : $template;
+		if ( ! file_exists( $shell ) ) {
+			return $template;
+		}
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+		if ( ! headers_sent() ) {
+			nocache_headers();
+		}
+		return $shell;
 	}
 
 	/**
@@ -341,9 +668,10 @@ class Magic_Hat_App_Mode {
 		if ( is_user_logged_in() ) {
 			$current = wp_get_current_user();
 			$user    = array(
-				'id'     => (int) $current->ID,
-				'name'   => (string) $current->display_name,
-				'avatar' => (string) get_avatar_url( $current->ID ),
+				'id'      => (int) $current->ID,
+				'name'    => (string) $current->display_name,
+				'avatar'  => (string) get_avatar_url( $current->ID ),
+				'isAdmin' => user_can( $current, 'manage_options' ),
 			);
 		}
 
@@ -378,11 +706,59 @@ class Magic_Hat_App_Mode {
 			'user'        => $user,
 			'route'       => $route,
 			'menus'       => array(
-				'realms' => self::read_menu_links( 'realms' ),
+				'primary' => self::read_menu_links( 'primary' ),
+				'realms'  => self::read_menu_links( 'realms' ),
 			),
+			'stats'       => self::get_hall_presence_stats(),
+			'panelLayout' => self::read_user_panel_layout(),
 			'swUrl'       => $sw_url,
 			'swScope'     => $home_path,
 			'manifestUrl' => home_url( '/' . self::MANIFEST_SLUG ),
+		);
+	}
+
+	/**
+	 * Compute live member total and active visitors seen in the last 5 minutes.
+	 *
+	 * @return array{totalMembers: int, onlineUsers: int}
+	 */
+	public static function get_hall_presence_stats() {
+		$total_members = 0;
+		if ( is_multisite() && function_exists( 'get_user_count' ) ) {
+			$total_members = (int) get_user_count();
+		} elseif ( function_exists( 'count_users' ) ) {
+			$counts        = count_users();
+			$total_members = isset( $counts['total_users'] ) ? (int) $counts['total_users'] : 0;
+		}
+
+		$now     = time();
+		$window  = 300;
+		$key     = 'mh_online_presence_v1';
+		$present = get_transient( $key );
+		if ( ! is_array( $present ) ) {
+			$present = array();
+		}
+
+		foreach ( $present as $visitor_id => $last_seen ) {
+			if ( ! is_int( $last_seen ) || ( $now - $last_seen ) > $window ) {
+				unset( $present[ $visitor_id ] );
+			}
+		}
+
+		if ( is_user_logged_in() ) {
+			$visitor_key = 'u:' . (int) get_current_user_id();
+		} else {
+			$remote_addr = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) wp_unslash( $_SERVER['REMOTE_ADDR'] ) : '';
+			$user_agent  = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) : '';
+			$visitor_key = 'g:' . substr( md5( $remote_addr . '|' . $user_agent ), 0, 12 );
+		}
+
+		$present[ $visitor_key ] = $now;
+		set_transient( $key, $present, $window * 2 );
+
+		return array(
+			'totalMembers' => $total_members,
+			'onlineUsers'  => count( $present ),
 		);
 	}
 
