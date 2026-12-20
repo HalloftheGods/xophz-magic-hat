@@ -22,6 +22,15 @@ $mh_realms = isset( $mh_boot['menus']['realms'] ) && is_array( $mh_boot['menus']
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="theme-color" content="#07080D">
+	<?php
+	/*
+	 * The SSR markup below is for crawlers and no-JS visitors. With JS on, hide it behind a dark
+	 * backdrop until the app mounts (mount replaces it). If the app has not mounted after 8s,
+	 * show it anyway so a slow or failed bundle never leaves a blank page.
+	 */
+	?>
+	<style>html.mh-js{background:#07080D}html.mh-js:not(.mh-ssr-show) .mh-ssr-header,html.mh-js:not(.mh-ssr-show) .mh-ssr-main{display:none}</style>
+	<script>(function(d){d.documentElement.classList.add('mh-js');setTimeout(function(){if(d.querySelector('.mh-ssr-main'))d.documentElement.classList.add('mh-ssr-show');},8000);})(document);</script>
 	<link rel="manifest" href="<?php echo esc_url( $mh_boot['manifestUrl'] ); ?>">
 	<link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() . '/assets/css/local-fonts.css' ); ?>">
 	<?php wp_head(); ?>
