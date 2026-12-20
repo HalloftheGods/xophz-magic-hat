@@ -20,12 +20,12 @@
     "src": "../../packages/sun/src/assets/sun_surface.png"
   },
   "index.html": {
-    "file": "assets/index-BNu9G4Vz.js",
+    "file": "assets/index-DH1swUbs.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "css": [
-      "assets/index-CeQk6S1T.css"
+      "assets/index-DjHSAF3H.css"
     ],
     "assets": [
       "assets/sun_surface-WDupGwzr.png",
@@ -35,12 +35,17 @@
       "assets/solarflare-D_m4non6.png",
       "assets/omega-asv8AuR_.png",
       "assets/circuit-metal-C-fwlVcp.jpg",
+      "assets/hall-of-the-gods-PeyJq6NX.webp",
       "assets/space-stars-BUBEMSqB.jpg"
     ]
   },
   "src/assets/circuit-metal.jpg": {
     "file": "assets/circuit-metal-C-fwlVcp.jpg",
     "src": "src/assets/circuit-metal.jpg"
+  },
+  "src/assets/hall-of-the-gods.webp": {
+    "file": "assets/hall-of-the-gods-PeyJq6NX.webp",
+    "src": "src/assets/hall-of-the-gods.webp"
   },
   "src/assets/omega.png": {
     "file": "assets/omega-asv8AuR_.png",
