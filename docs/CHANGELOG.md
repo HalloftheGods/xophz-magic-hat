@@ -8,9 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2026-12-21]
 
 ### Added
+- **Install panel (`assets/app`, `assets/icons`, `inc/class-magic-hat-app-mode.php`, `app-shell.php`, #8076)**: The Hall has a panel that installs the site as an app, with manual steps for browsers that give no install prompt. Every member sees it once at the top of the right column, and closing it sticks. The app now has its own 192px, 512px, maskable and Apple icons.
 - **In-app signup (`inc/class-magic-hat-signup.php`, `inc/class-magic-hat-turnstile.php`, `inc/class-magic-hat-app-mode.php`, `functions.php`, #8074)**: The Hall login panel has a Sign Up view, so visitors no longer leave the app for `wp-signup.php`. `POST magic-hat/v1/auth/register` runs WordPress's own network signup validation, including WP Defender's Turnstile check, and WordPress sends its usual activation email. It refuses when the network's registration setting does not allow new users.
 
 ### Fixed
+- **The Hall could not be installed (`inc/class-magic-hat-app-mode.php`, #8076)**: The live host answers missing `.js` and `.json` URLs with its own 404, so the manifest and service worker never loaded. They are now served from `/magic-hat.webmanifest` and `/magic-hat-sw`. This turns on the service worker on the live site for the first time.
 - **START FREE tile left the app (`assets/app`, #8075)**: The gold tile in the Gladsheim panel sent guests to `wp-login.php`. It now opens the Hall's own login and signup panel.
 - **App-mode login blocked by Turnstile (`inc/class-magic-hat-turnstile.php`, `inc/class-magic-hat-app-mode.php`, `functions.php`, #8073)**: The Hall login panel now shows the Turnstile widget when WP Defender guards login, and `POST magic-hat/v1/auth/login` passes its token to Defender. Before, every sign-in failed the captcha, and WordPress reported it as "invalid application password". Application passwords no longer apply to this endpoint, and passwords containing quotes or backslashes now match.
 

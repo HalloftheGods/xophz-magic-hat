@@ -17,10 +17,14 @@ class Magic_Hat_App_Mode {
 
 	const REST_NAMESPACE       = 'magic-hat/v1';
 	const SAFE_REST_REGEX      = '/^[a-z0-9_-]+\/v\d+(?:\/[A-Za-z0-9_\-.\/]*)?(?:\?[^\s#]*)?$/';
-	const SW_SLUG              = 'magic-hat-sw.js';
-	const MANIFEST_SLUG        = 'magic-hat-manifest.json';
+	const SW_FILE              = 'magic-hat-sw.js';
+	// Many hosts answer missing .js and .json URLs with their own 404 before WordPress runs, so the
+	// public URLs avoid both extensions.
+	const SW_SLUG              = 'magic-hat-sw';
+	const MANIFEST_SLUG        = 'magic-hat.webmanifest';
+	const LEGACY_MANIFEST_SLUG = 'magic-hat-manifest.json';
 	const PANEL_LAYOUT_META    = 'mh_panel_layout_v2';
-	const ALLOWED_DOCK_PANELS  = array( 'radio', 'navigation', 'discord', 'profile', 'shoutbox', 'events', 'vault' );
+	const ALLOWED_DOCK_PANELS  = array( 'radio', 'navigation', 'discord', 'profile', 'shoutbox', 'events', 'vault', 'install' );
 	const ALLOWED_HOME_PANELS  = array( 'feed', 'forums', 'forge', 'scoreboard', 'parties', 'links' );
 
 	/**
@@ -164,6 +168,7 @@ class Magic_Hat_App_Mode {
 			'home'           => $home,
 			'onboardingDone' => ! empty( $raw['onboardingDone'] ),
 			'deckOpen'       => isset( $raw['deckOpen'] ) ? (bool) $raw['deckOpen'] : true,
+			'installOffered' => ! empty( $raw['installOffered'] ),
 		);
 	}
 
@@ -552,12 +557,12 @@ class Magic_Hat_App_Mode {
 		$req_path    = (string) wp_parse_url( $request_uri, PHP_URL_PATH );
 		$home_path   = self::get_home_path();
 
-		if ( $req_path === $home_path . self::SW_SLUG ) {
+		if ( in_array( $req_path, array( $home_path . self::SW_SLUG, $home_path . self::SW_FILE ), true ) ) {
 			self::serve_service_worker( $home_path );
 			exit;
 		}
 
-		if ( $req_path === $home_path . self::MANIFEST_SLUG ) {
+		if ( in_array( $req_path, array( $home_path . self::MANIFEST_SLUG, $home_path . self::LEGACY_MANIFEST_SLUG ), true ) ) {
 			self::serve_manifest( $home_path );
 			exit;
 		}
@@ -582,7 +587,7 @@ class Magic_Hat_App_Mode {
 	 * @param string $home_path Site home path ending in '/'.
 	 */
 	private static function serve_service_worker( $home_path ) {
-		$sw_file = get_template_directory() . '/assets/app/' . self::SW_SLUG;
+		$sw_file = get_template_directory() . '/assets/app/' . self::SW_FILE;
 		if ( ! file_exists( $sw_file ) ) {
 			status_header( 404 );
 			return;
@@ -601,8 +606,9 @@ class Magic_Hat_App_Mode {
 	 * @param string $home_path Site home path ending in '/'.
 	 */
 	private static function serve_manifest( $home_path ) {
-		$icon_url = self::get_omega_icon_url();
-		$manifest = array(
+		$icon_base = get_template_directory_uri() . '/assets/icons/';
+		$manifest  = array(
+			'id'               => $home_path,
 			'name'             => (string) get_bloginfo( 'name' ),
 			'short_name'       => (string) get_bloginfo( 'name' ),
 			'start_url'        => $home_path,
@@ -610,13 +616,26 @@ class Magic_Hat_App_Mode {
 			'display'          => 'standalone',
 			'background_color' => '#07080D',
 			'theme_color'      => '#07080D',
-			'icons'            => $icon_url ? array(
+			'icons'            => array(
 				array(
-					'src'   => $icon_url,
-					'sizes' => '300x300',
-					'type'  => 'image/png',
+					'src'     => $icon_base . 'hall-192.png',
+					'sizes'   => '192x192',
+					'type'    => 'image/png',
+					'purpose' => 'any',
 				),
-			) : array(),
+				array(
+					'src'     => $icon_base . 'hall-512.png',
+					'sizes'   => '512x512',
+					'type'    => 'image/png',
+					'purpose' => 'any',
+				),
+				array(
+					'src'     => $icon_base . 'hall-maskable-512.png',
+					'sizes'   => '512x512',
+					'type'    => 'image/png',
+					'purpose' => 'maskable',
+				),
+			),
 		);
 
 		status_header( 200 );
@@ -683,7 +702,7 @@ class Magic_Hat_App_Mode {
 			$route['path'] = $safe_path . $safe_query;
 		}
 
-		$sw_file = get_template_directory() . '/assets/app/' . self::SW_SLUG;
+		$sw_file = get_template_directory() . '/assets/app/' . self::SW_FILE;
 		$sw_url  = '';
 		if ( file_exists( $sw_file ) ) {
 			$sw_url = add_query_arg(
@@ -848,22 +867,5 @@ class Magic_Hat_App_Mode {
 	public static function get_home_path() {
 		$path = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
 		return trailingslashit( '' === $path ? '/' : $path );
-	}
-
-	/**
-	 * Return the Omega icon URL from the built app assets or site icon.
-	 *
-	 * @return string
-	 */
-	private static function get_omega_icon_url() {
-		$site_icon = get_site_icon_url( 512 );
-		if ( $site_icon ) {
-			return (string) $site_icon;
-		}
-		$theme_icon = get_template_directory() . '/icon.png';
-		if ( file_exists( $theme_icon ) ) {
-			return trailingslashit( get_template_directory_uri() ) . 'icon.png';
-		}
-		return '';
 	}
 }
