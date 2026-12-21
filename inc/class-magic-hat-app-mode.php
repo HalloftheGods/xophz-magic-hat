@@ -75,6 +75,11 @@ class Magic_Hat_App_Mode {
 						'type'     => 'boolean',
 						'default'  => false,
 					),
+					'captchaToken' => array(
+						'required' => false,
+						'type'     => 'string',
+						'default'  => '',
+					),
 				),
 			)
 		);
@@ -245,14 +250,7 @@ class Magic_Hat_App_Mode {
 			);
 		}
 
-		$user = wp_signon(
-			array(
-				'user_login'    => $username,
-				'user_password' => $password,
-				'remember'      => $remember,
-			),
-			is_ssl()
-		);
+		$user = Magic_Hat_Turnstile::sign_on( $username, $password, $remember, (string) $request->get_param( 'captchaToken' ) );
 
 		if ( is_wp_error( $user ) ) {
 			return new WP_REST_Response(
@@ -714,6 +712,7 @@ class Magic_Hat_App_Mode {
 			'swUrl'       => $sw_url,
 			'swScope'     => $home_path,
 			'manifestUrl' => home_url( '/' . self::MANIFEST_SLUG ),
+			'turnstileSiteKey' => Magic_Hat_Turnstile::login_site_key(),
 		);
 	}
 

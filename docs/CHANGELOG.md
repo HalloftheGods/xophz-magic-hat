@@ -5,6 +5,11 @@ All notable changes to the Xophz Magic Hat theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2026-12-21]
+
+### Fixed
+- **App-mode login blocked by Turnstile (`inc/class-magic-hat-turnstile.php`, `inc/class-magic-hat-app-mode.php`, `functions.php`, #8073)**: The Hall login panel now shows the Turnstile widget when WP Defender guards login, and `POST magic-hat/v1/auth/login` passes its token to Defender. Before, every sign-in failed the captcha, and WordPress reported it as "invalid application password". Application passwords no longer apply to this endpoint, and passwords containing quotes or backslashes now match.
+
 ## [2026-12-15]
 
 ### Added
