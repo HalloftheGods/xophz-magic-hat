@@ -28,6 +28,7 @@ class Magic_Hat_App_Mode {
 	 */
 	public static function init() {
 		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
+		add_action( 'rest_api_init', array( 'Magic_Hat_Signup', 'register_rest_routes' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'maybe_serve_pwa_endpoints' ), 1 );
 		add_filter( 'template_include', array( __CLASS__, 'filter_template_include' ), 99 );
 	}
@@ -712,7 +713,8 @@ class Magic_Hat_App_Mode {
 			'swUrl'       => $sw_url,
 			'swScope'     => $home_path,
 			'manifestUrl' => home_url( '/' . self::MANIFEST_SLUG ),
-			'turnstileSiteKey' => Magic_Hat_Turnstile::login_site_key(),
+			'turnstileSiteKey' => Magic_Hat_Turnstile::site_key( 'login' ),
+			'turnstileSignupKey' => Magic_Hat_Turnstile::site_key( 'register' ),
 		);
 	}
 
