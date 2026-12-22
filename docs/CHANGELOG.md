@@ -8,11 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2026-12-21]
 
 ### Added
+- **Forum signatures (`assets/app`, #8086)**: Members write a two-line signature in the profile editor, with a preview, and it shows under each of their forum posts. Links in it are clickable. It needs the Bulletin Board plugin's signature field.
 - **Character screen (`assets/app`, #8082)**: Profiles, your own and other members', are now one JRPG-style status screen with STATUS, EQUIP, TECHS and LOG tabs, real attributes from the XP plugin, arrow-key menus and count-up numbers. Compare shows how you stack up on each stat.
 - **Install panel (`assets/app`, `assets/icons`, `inc/class-magic-hat-app-mode.php`, `app-shell.php`, #8076)**: The Hall has a panel that installs the site as an app, with manual steps for browsers that give no install prompt. Every member sees it once at the top of the right column, and closing it sticks. The app now has its own 192px, 512px, maskable and Apple icons.
 - **In-app signup (`inc/class-magic-hat-signup.php`, `inc/class-magic-hat-turnstile.php`, `inc/class-magic-hat-app-mode.php`, `functions.php`, #8074)**: The Hall login panel has a Sign Up view, so visitors no longer leave the app for `wp-signup.php`. `POST magic-hat/v1/auth/register` runs WordPress's own network signup validation, including WP Defender's Turnstile check, and WordPress sends its usual activation email. It refuses when the network's registration setting does not allow new users.
 
 ### Changed
+- **Character screen look (`assets/app`, #8085)**: The screen uses the Hall's own section style, like the board directory. The panel's metal shows through, with no blue gradient fills.
 - **Avatars, numbers and frames (`assets/app`, #8080, #8081)**: Avatars show whole, never cropped into a circle. Every number on screen follows the viewer's locale (20,925, not 20925). Panel edges are darker gunmetal instead of bright trim.
 
 ### Fixed

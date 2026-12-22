@@ -20,12 +20,12 @@
     "src": "../../packages/sun/src/assets/sun_surface.png"
   },
   "index.html": {
-    "file": "assets/index-BBh9d5M0.js",
+    "file": "assets/index-B0KQjZpU.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "css": [
-      "assets/index-DsNN1ZFt.css"
+      "assets/index-Hxow1807.css"
     ],
     "assets": [
       "assets/sun_surface-WDupGwzr.png",
