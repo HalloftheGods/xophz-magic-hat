@@ -480,7 +480,7 @@ class Magic_Hat_App_Mode {
 	}
 
 	/**
-	 * Match client-side Hall SPA routes handled by apps/magic-hat-app.
+	 * Match client-side Hall SPA routes, listed in apps/hall-of-the-gods/src/composables/useHallRouter.ts.
 	 *
 	 * @param string $relative Site-relative path without leading/trailing slash.
 	 * @return bool
@@ -494,7 +494,11 @@ class Magic_Hat_App_Mode {
 			'forums',
 			'parties',
 			'parties/forge',
+			'pacts',
+			'sprints',
+			'forge',
 			'realms',
+			'works',
 			'links',
 			'products',
 			'products/youmeos',
@@ -505,6 +509,7 @@ class Magic_Hat_App_Mode {
 			'games',
 			'about',
 			'members',
+			'gods',
 			'scoreboard',
 			'profile',
 		);
@@ -516,6 +521,7 @@ class Magic_Hat_App_Mode {
 			'#^forums/topic/[1-9]\d*$#',
 			'#^parties/[1-9]\d*$#',
 			'#^members/[1-9]\d*$#',
+			'#^(?:pacts|sprints)/[a-z0-9-]+$#',
 		);
 		foreach ( $patterns as $pattern ) {
 			if ( 1 === preg_match( $pattern, $normalized ) ) {

@@ -5,6 +5,11 @@ All notable changes to the Xophz Magic Hat theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2026-12-24]
+
+### Fixed
+- **Hall pages no longer answer 404 (`inc/class-magic-hat-app-mode.php`, #8126)**: `/pacts`, `/sprints`, a single Pact, `/forge`, `/works` and `/gods` opened fine but were sent with a "not found" status, which hurts link previews and search. Test: `tests/hall-routes.test.mjs`.
+
 ## [2026-12-23]
 
 ### Added
