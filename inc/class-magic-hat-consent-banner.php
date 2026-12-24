@@ -147,13 +147,14 @@ class Magic_Hat_Consent_Banner {
 				<div class="mh-consent-header">
 					<h2 id="mh-consent-title" class="mh-consent-title">Privacy &amp; Cookie Preferences</h2>
 					<p class="mh-consent-copy">
-						We use essential cookies to keep this site working. Optional analytics and marketing scripts stay off unless you choose to allow them.
+						<span class="mh-consent-long">We use essential cookies to keep this site working. Optional analytics and marketing scripts stay off unless you choose to allow them.</span>
+						<span class="mh-consent-short" hidden>We use only essential cookies unless you allow more.</span>
 						<?php if ( $has_privacy && $has_cookie ) : ?>
-							Read our <a href="<?php echo esc_url( $privacy_url ); ?>">Privacy Policy</a> and <a href="<?php echo esc_url( $cookie_url ); ?>">Cookie Policy</a>.
+							<span class="mh-consent-long">Read our</span> <a href="<?php echo esc_url( $privacy_url ); ?>">Privacy Policy</a> and <a href="<?php echo esc_url( $cookie_url ); ?>">Cookie Policy</a>.
 						<?php elseif ( $has_privacy ) : ?>
-							Read our <a href="<?php echo esc_url( $privacy_url ); ?>">Privacy Policy</a>.
+							<span class="mh-consent-long">Read our</span> <a href="<?php echo esc_url( $privacy_url ); ?>">Privacy Policy</a>.
 						<?php elseif ( $has_cookie ) : ?>
-							Read our <a href="<?php echo esc_url( $cookie_url ); ?>">Cookie Policy</a>.
+							<span class="mh-consent-long">Read our</span> <a href="<?php echo esc_url( $cookie_url ); ?>">Cookie Policy</a>.
 						<?php endif; ?>
 					</p>
 					<p id="mh-consent-gpc" class="mh-consent-gpc is-hidden">
