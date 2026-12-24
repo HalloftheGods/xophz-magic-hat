@@ -18,7 +18,7 @@ function xophz_magic_hat_customize_controls_enqueue() {
 		'magic-hat-ai-architect-js',
 		get_template_directory_uri() . '/assets/js/customizer-ai-architect.js',
 		array( 'jquery', 'customize-controls', 'wp-api' ),
-		file_exists( get_template_directory() . '/assets/js/customizer-ai-architect.js' ) ? filemtime( get_template_directory() . '/assets/js/customizer-ai-architect.js' ) : wp_get_theme()->get( 'Version' ),
+		file_exists( get_template_directory() . '/assets/js/customizer-ai-architect.js' ) ? filemtime( get_template_directory() . '/assets/js/customizer-ai-architect.js' ) : xophz_magic_hat_version(),
 		true
 	);
 	wp_localize_script(
@@ -35,7 +35,7 @@ function xophz_magic_hat_customize_controls_enqueue() {
 		'magic-hat-layout-modal-js',
 		get_template_directory_uri() . '/assets/js/customizer-layout-modal.js',
 		array( 'jquery', 'customize-controls' ),
-		file_exists( get_template_directory() . '/assets/js/customizer-layout-modal.js' ) ? filemtime( get_template_directory() . '/assets/js/customizer-layout-modal.js' ) : wp_get_theme()->get( 'Version' ),
+		file_exists( get_template_directory() . '/assets/js/customizer-layout-modal.js' ) ? filemtime( get_template_directory() . '/assets/js/customizer-layout-modal.js' ) : xophz_magic_hat_version(),
 		true
 	);
 }

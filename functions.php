@@ -205,6 +205,14 @@ require_once get_template_directory() . '/inc/hero.php';
 require_once get_template_directory() . '/inc/page-layout.php';
 require_once get_template_directory() . '/inc/shortcode-google-business.php';
 
+/**
+ * Magic Hat's own version, for the files it ships. wp_get_theme() alone is the active theme, so under a
+ * child theme it gives the child's version, and caches would never see these files change.
+ */
+function xophz_magic_hat_version() {
+    return wp_get_theme( get_template() )->get( 'Version' );
+}
+
 // Enqueue Theme Styles & Scripts
 function xophz_magic_hat_enqueue_styles() {
     // Enqueue Dashicons and FontAwesome for icons
@@ -212,13 +220,13 @@ function xophz_magic_hat_enqueue_styles() {
     wp_enqueue_style( 'magic-hat-font-awesome', get_template_directory_uri() . '/assets/font-awesome/font-awesome.min.css', array(), '4.7.0' );
 
     // Enqueue the foundational Design Tokens
-    wp_enqueue_style( 'magic-hat-variables', get_template_directory_uri() . '/assets/css/variables.css', array(), wp_get_theme()->get('Version') );
+    wp_enqueue_style( 'magic-hat-variables', get_template_directory_uri() . '/assets/css/variables.css', array(), xophz_magic_hat_version() );
     
     // Enqueue Header & Footer styles
-    wp_enqueue_style( 'magic-hat-header-footer', get_template_directory_uri() . '/assets/css/header-footer.css', array('magic-hat-variables'), wp_get_theme()->get('Version') );
+    wp_enqueue_style( 'magic-hat-header-footer', get_template_directory_uri() . '/assets/css/header-footer.css', array('magic-hat-variables'), xophz_magic_hat_version() );
 
     // Enqueue Page Layout & Sidebar styles
-    wp_enqueue_style( 'magic-hat-page-layout', get_template_directory_uri() . '/assets/css/page-layout.css', array('magic-hat-variables'), wp_get_theme()->get('Version') );
+    wp_enqueue_style( 'magic-hat-page-layout', get_template_directory_uri() . '/assets/css/page-layout.css', array('magic-hat-variables'), xophz_magic_hat_version() );
 
     // Enqueue modular section stylesheets
     $section_categories = array(
@@ -238,7 +246,7 @@ function xophz_magic_hat_enqueue_styles() {
             $handle,
             get_template_directory_uri() . '/assets/css/sections/' . $category . '.css',
             array( 'magic-hat-variables', 'magic-hat-font-awesome' ),
-            wp_get_theme()->get( 'Version' )
+            xophz_magic_hat_version()
         );
         $section_handles[] = $handle;
     }
@@ -256,7 +264,7 @@ function xophz_magic_hat_enqueue_styles() {
         'magic-hat-header-footer',
         get_template_directory_uri() . '/assets/js/header-footer.js',
         array(),
-        file_exists( get_template_directory() . '/assets/js/header-footer.js' ) ? filemtime( get_template_directory() . '/assets/js/header-footer.js' ) : wp_get_theme()->get('Version'),
+        file_exists( get_template_directory() . '/assets/js/header-footer.js' ) ? filemtime( get_template_directory() . '/assets/js/header-footer.js' ) : xophz_magic_hat_version(),
         true
     );
 
@@ -265,7 +273,7 @@ function xophz_magic_hat_enqueue_styles() {
         'magic-hat-phone-slider',
         get_template_directory_uri() . '/assets/js/phone-slider.js',
         array(),
-        file_exists( get_template_directory() . '/assets/js/phone-slider.js' ) ? filemtime( get_template_directory() . '/assets/js/phone-slider.js' ) : wp_get_theme()->get('Version'),
+        file_exists( get_template_directory() . '/assets/js/phone-slider.js' ) ? filemtime( get_template_directory() . '/assets/js/phone-slider.js' ) : xophz_magic_hat_version(),
         true
     );
 }
@@ -279,7 +287,7 @@ function xophz_magic_hat_customize_preview_init() {
         'magic-hat-customize-preview-ai',
         get_template_directory_uri() . '/assets/js/customizer-preview-ai.js',
         array( 'customize-preview', 'jquery' ),
-        file_exists( get_template_directory() . '/assets/js/customizer-preview-ai.js' ) ? filemtime( get_template_directory() . '/assets/js/customizer-preview-ai.js' ) : wp_get_theme()->get( 'Version' ),
+        file_exists( get_template_directory() . '/assets/js/customizer-preview-ai.js' ) ? filemtime( get_template_directory() . '/assets/js/customizer-preview-ai.js' ) : xophz_magic_hat_version(),
         true
     );
 
@@ -287,7 +295,7 @@ function xophz_magic_hat_customize_preview_init() {
         'magic-hat-customize-preview-header-footer',
         get_template_directory_uri() . '/assets/js/customizer-preview-header-footer.js',
         array( 'customize-preview', 'jquery' ),
-        file_exists( get_template_directory() . '/assets/js/customizer-preview-header-footer.js' ) ? filemtime( get_template_directory() . '/assets/js/customizer-preview-header-footer.js' ) : wp_get_theme()->get( 'Version' ),
+        file_exists( get_template_directory() . '/assets/js/customizer-preview-header-footer.js' ) ? filemtime( get_template_directory() . '/assets/js/customizer-preview-header-footer.js' ) : xophz_magic_hat_version(),
         true
     );
 }
@@ -301,7 +309,7 @@ function xophz_magic_hat_register_block_editor_assets() {
         'magic-hat-editor-blocks',
         get_template_directory_uri() . '/assets/js/editor-blocks.js',
         array( 'wp-blocks', 'wp-element', 'wp-server-side-render', 'wp-i18n' ),
-        wp_get_theme()->get( 'Version' ),
+        xophz_magic_hat_version(),
         true
     );
 }
@@ -317,7 +325,7 @@ function xophz_magic_hat_block_editor_assets() {
         'magic-hat-header-footer-editor',
         get_template_directory_uri() . '/assets/css/header-footer.css',
         array( 'magic-hat-variables' ),
-        wp_get_theme()->get( 'Version' )
+        xophz_magic_hat_version()
     );
 }
 add_action( 'enqueue_block_editor_assets', 'xophz_magic_hat_block_editor_assets' );

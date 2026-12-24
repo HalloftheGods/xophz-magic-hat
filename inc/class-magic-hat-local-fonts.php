@@ -56,7 +56,7 @@ class Magic_Hat_Local_Fonts {
 		if ( ! function_exists( 'wp_enqueue_style' ) ) {
 			return;
 		}
-		$ver = defined( 'MAGIC_HAT_VERSION' ) ? MAGIC_HAT_VERSION : '1.0.0';
+		$ver = xophz_magic_hat_version();
 		wp_enqueue_style( self::HANDLE, self::get_stylesheet_url(), array(), $ver );
 	}
 }

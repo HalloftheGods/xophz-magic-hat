@@ -54,7 +54,7 @@ function xophz_magic_hat_enqueue_canvas_assets() {
 			'magic-hat-canvases',
 			get_template_directory_uri() . '/assets/js/canvases/magic-hat-canvases.js',
 			array(),
-			'1.0.0',
+			xophz_magic_hat_version(),
 			false
 		);
 	}

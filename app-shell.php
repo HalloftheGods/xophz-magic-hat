@@ -34,7 +34,7 @@ $mh_realms = isset( $mh_boot['menus']['realms'] ) && is_array( $mh_boot['menus']
 	<script>(function(d){d.documentElement.classList.add('mh-js');setTimeout(function(){if(d.querySelector('.mh-ssr-main'))d.documentElement.classList.add('mh-ssr-show');},8000);})(document);</script>
 	<link rel="manifest" href="<?php echo esc_url( $mh_boot['manifestUrl'] ); ?>">
 	<link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( $mh_icons['apple_touch'] ); ?>">
-	<link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() . '/assets/css/local-fonts.css' ); ?>">
+	<link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() . '/assets/css/local-fonts.css?ver=' . xophz_magic_hat_version() ); ?>">
 	<?php wp_head(); ?>
 	<?php foreach ( $mh_assets['css'] as $mh_css_url ) : ?>
 		<link rel="stylesheet" href="<?php echo esc_url( $mh_css_url ); ?>">
