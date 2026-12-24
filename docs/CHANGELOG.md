@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Cookie notice styles are printed in the page (`inc/class-magic-hat-consent-banner.php`, #8141)**: theme files are cached for years without a version in their address, so the slim notice did not reach visitors as a separate stylesheet.
 
 ### Fixed
+- **Phone headers fit the screen (`assets/css/header-footer.css`, #8142)**: in header styles that keep the button beside the menu button, such as Aurora, a long site name pushed the menu button off the screen. Up to 600px wide the button moves to the menu drawer, which already had it, and a long name wraps.
 - **Hall pages no longer answer 404 (`inc/class-magic-hat-app-mode.php`, #8126)**: `/pacts`, `/sprints`, a single Pact, `/forge`, `/works` and `/gods` opened fine but were sent with a "not found" status, which hurts link previews and search. Test: `tests/hall-routes.test.mjs`.
 
 ## [2026-12-23]

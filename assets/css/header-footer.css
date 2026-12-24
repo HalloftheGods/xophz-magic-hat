@@ -2611,3 +2611,15 @@
     text-align: center;
   }
 }
+
+/* Phones: the logo, a long site name and the menu button have to share one line. */
+@media (max-width: 600px) {
+  /* The menu drawer has the same button. */
+  .mh-header-right-actions > .mh-header-cta:has(~ .mh-hamburger) { display: none; }
+
+  .mh-header-row { gap: 12px; }
+  .mh-header-row > .mh-logo { flex-shrink: 1; min-width: 0; }
+  .mh-header-row > .mh-logo .mh-logo-link { min-width: 0; }
+  .mh-header-row > .mh-logo .mh-logo-img { flex-shrink: 0; }
+  .mh-header-row > .mh-logo .mh-site-title { min-width: 0; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
+}
