@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $mh_boot   = Magic_Hat_App_Mode::build_boot_data();
 $mh_assets = Magic_Hat_App_Mode::read_vite_assets();
+$mh_icons  = Magic_Hat_App_Mode::get_pwa_icons();
 $mh_realms = isset( $mh_boot['menus']['realms'] ) && is_array( $mh_boot['menus']['realms'] ) ? $mh_boot['menus']['realms'] : array();
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
@@ -32,7 +33,7 @@ $mh_realms = isset( $mh_boot['menus']['realms'] ) && is_array( $mh_boot['menus']
 	<style>html.mh-js{background:#07080D}html.mh-js:not(.mh-ssr-show) .mh-ssr-header,html.mh-js:not(.mh-ssr-show) .mh-ssr-main{display:none}</style>
 	<script>(function(d){d.documentElement.classList.add('mh-js');setTimeout(function(){if(d.querySelector('.mh-ssr-main'))d.documentElement.classList.add('mh-ssr-show');},8000);})(document);</script>
 	<link rel="manifest" href="<?php echo esc_url( $mh_boot['manifestUrl'] ); ?>">
-	<link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( get_template_directory_uri() . '/assets/icons/hall-apple-180.png' ); ?>">
+	<link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( $mh_icons['apple_touch'] ); ?>">
 	<link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() . '/assets/css/local-fonts.css' ); ?>">
 	<?php wp_head(); ?>
 	<?php foreach ( $mh_assets['css'] as $mh_css_url ) : ?>

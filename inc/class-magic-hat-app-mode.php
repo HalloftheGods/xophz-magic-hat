@@ -582,41 +582,37 @@ class Magic_Hat_App_Mode {
 	}
 
 	/**
-	 * Output the built service worker bundle with Service-Worker-Allowed header.
+	 * Resolve the active App Mode Vite bundle directory and URI.
+	 * Child themes can override via the `magic_hat_app_bundle` filter.
 	 *
-	 * @param string $home_path Site home path ending in '/'.
+	 * @return array{dir: string, uri: string}
 	 */
-	private static function serve_service_worker( $home_path ) {
-		$sw_file = get_template_directory() . '/assets/app/' . self::SW_FILE;
-		if ( ! file_exists( $sw_file ) ) {
-			status_header( 404 );
-			return;
+	public static function get_app_bundle() {
+		$default = array(
+			'dir' => get_template_directory() . '/assets/app',
+			'uri' => trailingslashit( get_template_directory_uri() ) . 'assets/app/',
+		);
+		$bundle  = apply_filters( 'magic_hat_app_bundle', $default );
+		if ( ! is_array( $bundle ) || empty( $bundle['dir'] ) || empty( $bundle['uri'] ) ) {
+			return $default;
 		}
-
-		status_header( 200 );
-		header( 'Content-Type: application/javascript; charset=utf-8' );
-		header( 'Service-Worker-Allowed: ' . $home_path );
-		header( 'Cache-Control: no-cache, no-store, must-revalidate' );
-		readfile( $sw_file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
+		return array(
+			'dir' => untrailingslashit( (string) $bundle['dir'] ),
+			'uri' => trailingslashit( (string) $bundle['uri'] ),
+		);
 	}
 
 	/**
-	 * Output the dynamic PWA manifest scoped to the site's home path.
+	 * Resolve the PWA icon set and Apple touch icon URL.
+	 * Child themes can override via the `magic_hat_app_icons` filter.
 	 *
-	 * @param string $home_path Site home path ending in '/'.
+	 * @return array{apple_touch: string, icons: array<int, array<string, string>>}
 	 */
-	private static function serve_manifest( $home_path ) {
-		$icon_base = get_template_directory_uri() . '/assets/icons/';
-		$manifest  = array(
-			'id'               => $home_path,
-			'name'             => (string) get_bloginfo( 'name' ),
-			'short_name'       => (string) get_bloginfo( 'name' ),
-			'start_url'        => $home_path,
-			'scope'            => $home_path,
-			'display'          => 'standalone',
-			'background_color' => '#07080D',
-			'theme_color'      => '#07080D',
-			'icons'            => array(
+	public static function get_pwa_icons() {
+		$icon_base = trailingslashit( get_template_directory_uri() ) . 'assets/icons/';
+		$default   = array(
+			'apple_touch' => $icon_base . 'hall-apple-180.png',
+			'icons'       => array(
 				array(
 					'src'     => $icon_base . 'hall-192.png',
 					'sizes'   => '192x192',
@@ -637,6 +633,55 @@ class Magic_Hat_App_Mode {
 				),
 			),
 		);
+		$filtered  = apply_filters( 'magic_hat_app_icons', $default );
+		if ( ! is_array( $filtered ) || empty( $filtered['icons'] ) || ! is_array( $filtered['icons'] ) ) {
+			return $default;
+		}
+		return array(
+			'apple_touch' => ! empty( $filtered['apple_touch'] ) ? (string) $filtered['apple_touch'] : $default['apple_touch'],
+			'icons'       => $filtered['icons'],
+		);
+	}
+
+	/**
+	 * Output the built service worker bundle with Service-Worker-Allowed header.
+	 *
+	 * @param string $home_path Site home path ending in '/'.
+	 */
+	private static function serve_service_worker( $home_path ) {
+		$bundle  = self::get_app_bundle();
+		$sw_file = $bundle['dir'] . '/' . self::SW_FILE;
+		if ( ! file_exists( $sw_file ) ) {
+			status_header( 404 );
+			return;
+		}
+
+		status_header( 200 );
+		header( 'Content-Type: application/javascript; charset=utf-8' );
+		header( 'Service-Worker-Allowed: ' . $home_path );
+		header( 'Cache-Control: no-cache, no-store, must-revalidate' );
+		readfile( $sw_file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
+	}
+
+	/**
+	 * Output the dynamic PWA manifest scoped to the site's home path.
+	 *
+	 * @param string $home_path Site home path ending in '/'.
+	 */
+	private static function serve_manifest( $home_path ) {
+		$pwa_icons = self::get_pwa_icons();
+		$manifest  = array(
+			'id'               => $home_path,
+			'name'             => (string) get_bloginfo( 'name' ),
+			'short_name'       => (string) get_bloginfo( 'name' ),
+			'start_url'        => $home_path,
+			'scope'            => $home_path,
+			'display'          => 'standalone',
+			'background_color' => '#07080D',
+			'theme_color'      => '#07080D',
+			'icons'            => $pwa_icons['icons'],
+		);
+		$manifest  = apply_filters( 'magic_hat_app_webmanifest', $manifest, $home_path );
 
 		status_header( 200 );
 		header( 'Content-Type: application/manifest+json; charset=utf-8' );
@@ -659,7 +704,9 @@ class Magic_Hat_App_Mode {
 			return $template;
 		}
 
-		$shell = get_template_directory() . '/app-shell.php';
+		$located = locate_template( 'app-shell.php' );
+		$shell   = ! empty( $located ) ? $located : get_template_directory() . '/app-shell.php';
+		$shell   = (string) apply_filters( 'magic_hat_app_shell_template', $shell );
 		if ( ! file_exists( $shell ) ) {
 			return $template;
 		}
@@ -702,7 +749,8 @@ class Magic_Hat_App_Mode {
 			$route['path'] = $safe_path . $safe_query;
 		}
 
-		$sw_file = get_template_directory() . '/assets/app/' . self::SW_FILE;
+		$bundle  = self::get_app_bundle();
+		$sw_file = $bundle['dir'] . '/' . self::SW_FILE;
 		$sw_url  = '';
 		if ( file_exists( $sw_file ) ) {
 			$sw_url = add_query_arg(
@@ -715,26 +763,28 @@ class Magic_Hat_App_Mode {
 			);
 		}
 
-		return array(
-			'restRoot'    => esc_url_raw( rest_url() ),
-			'nonce'       => wp_create_nonce( 'wp_rest' ),
-			'siteName'    => (string) get_bloginfo( 'name' ),
-			'homeUrl'     => $home_url,
-			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
-			'user'        => $user,
-			'route'       => $route,
-			'menus'       => array(
+		$boot = array(
+			'restRoot'           => esc_url_raw( rest_url() ),
+			'nonce'              => wp_create_nonce( 'wp_rest' ),
+			'siteName'           => (string) get_bloginfo( 'name' ),
+			'homeUrl'            => $home_url,
+			'ajaxUrl'            => admin_url( 'admin-ajax.php' ),
+			'user'               => $user,
+			'route'              => $route,
+			'menus'              => array(
 				'primary' => self::read_menu_links( 'primary' ),
 				'realms'  => self::read_menu_links( 'realms' ),
 			),
-			'stats'       => self::get_hall_presence_stats(),
-			'panelLayout' => self::read_user_panel_layout(),
-			'swUrl'       => $sw_url,
-			'swScope'     => $home_path,
-			'manifestUrl' => home_url( '/' . self::MANIFEST_SLUG ),
-			'turnstileSiteKey' => Magic_Hat_Turnstile::site_key( 'login' ),
+			'stats'              => self::get_hall_presence_stats(),
+			'panelLayout'        => self::read_user_panel_layout(),
+			'swUrl'              => $sw_url,
+			'swScope'            => $home_path,
+			'manifestUrl'        => home_url( '/' . self::MANIFEST_SLUG ),
+			'turnstileSiteKey'   => Magic_Hat_Turnstile::site_key( 'login' ),
 			'turnstileSignupKey' => Magic_Hat_Turnstile::site_key( 'register' ),
 		);
+
+		return apply_filters( 'magic_hat_app_boot_data', $boot );
 	}
 
 	/**
@@ -788,8 +838,9 @@ class Magic_Hat_App_Mode {
 	 * @return array{js: string[], css: string[], hash: string}
 	 */
 	public static function read_vite_assets() {
-		$manifest_path = get_template_directory() . '/assets/app/.vite/manifest.json';
-		$base_uri      = trailingslashit( get_template_directory_uri() ) . 'assets/app/';
+		$bundle        = self::get_app_bundle();
+		$manifest_path = $bundle['dir'] . '/.vite/manifest.json';
+		$base_uri      = $bundle['uri'];
 		$empty         = array( 'js' => array(), 'css' => array(), 'hash' => '1' );
 
 		if ( ! file_exists( $manifest_path ) ) {

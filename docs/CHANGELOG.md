@@ -5,6 +5,11 @@ All notable changes to the Xophz Magic Hat theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2026-12-23]
+
+### Added
+- **Child themes can ship their own App Mode bundle (`inc/class-magic-hat-app-mode.php`, `app-shell.php`, #8091)**: five filters, `magic_hat_app_bundle`, `magic_hat_app_icons`, `magic_hat_app_webmanifest`, `magic_hat_app_boot_data` and `magic_hat_app_shell_template`. Without a child theme everything resolves to this theme's own files, as before. The Hall of the Gods child theme (`xophz-hall-of-the-gods`) uses them.
+
 ## [2026-12-21]
 
 ### Added
