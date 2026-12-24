@@ -70,7 +70,10 @@ class Magic_Hat_Consent_Banner {
 	}
 
 	/**
-	 * Enqueue consent banner stylesheet and controller script.
+	 * Print the consent banner styles in the page and enqueue its controller script.
+	 *
+	 * The styles go inline because sites here cache theme files for years without a version in the
+	 * address, so an updated stylesheet would not reach anyone.
 	 */
 	public static function enqueue_assets(): void {
 		if ( is_admin() || is_customize_preview() ) {
@@ -83,12 +86,9 @@ class Magic_Hat_Consent_Banner {
 		$css_path = $theme_dir . '/assets/css/consent-banner.css';
 		$js_path  = $theme_dir . '/assets/js/consent-banner.js';
 
-		wp_enqueue_style(
-			'magic-hat-consent-banner',
-			$theme_uri . '/assets/css/consent-banner.css',
-			array(),
-			file_exists( $css_path ) ? (string) filemtime( $css_path ) : '1.0.0'
-		);
+		wp_register_style( 'magic-hat-consent-banner', false );
+		wp_enqueue_style( 'magic-hat-consent-banner' );
+		wp_add_inline_style( 'magic-hat-consent-banner', is_readable( $css_path ) ? (string) file_get_contents( $css_path ) : '' );
 
 		wp_enqueue_script(
 			'magic-hat-consent-banner',

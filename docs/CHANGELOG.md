@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Slim cookie notice on phones (`assets/css/consent-banner.css`, `inc/class-magic-hat-consent-banner.php`, #8140)**: up to 600px wide, the notice is a bar along the bottom edge with one short sentence and one row of buttons. The choices are the same, and wider screens keep the full notice. Test: `tests/consent-banner.test.mjs`.
+- **Cookie notice styles are printed in the page (`inc/class-magic-hat-consent-banner.php`, #8141)**: theme files are cached for years without a version in their address, so the slim notice did not reach visitors as a separate stylesheet.
 
 ### Fixed
 - **Hall pages no longer answer 404 (`inc/class-magic-hat-app-mode.php`, #8126)**: `/pacts`, `/sprints`, a single Pact, `/forge`, `/works` and `/gods` opened fine but were sent with a "not found" status, which hurts link previews and search. Test: `tests/hall-routes.test.mjs`.
