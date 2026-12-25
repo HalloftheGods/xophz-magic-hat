@@ -436,7 +436,7 @@ function mh_render_hero_markup( $post_id = null ) {
 				$split_padding = ( 'iframe' === $media_type ) ? 'padding: 20px 0 28px;' : 'padding: 40px 0 48px;';
 				?>
 				<!-- Split 2-Column Layout -->
-				<div class="mh-hero-split-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: center; <?php echo esc_attr( $split_padding ); ?>">
+				<div class="mh-hero-split-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 48px; align-items: center; <?php echo esc_attr( $split_padding ); ?>">
 					<div class="mh-hero-text">
 						<?php if ( ! empty( $badge ) ) : ?>
 							<span class="mh-hero-badge" data-mh-focus="mh_hero_badge" style="display: inline-block; padding: 4px 12px; background: color-mix(in srgb, var(--mh-color-brand-base, #2563eb) 12%, transparent); color: var(--mh-color-brand-base, #2563eb); border-radius: 9999px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 16px;">
@@ -525,7 +525,7 @@ function mh_render_hero_markup( $post_id = null ) {
 
 			<?php elseif ( $layout === 'app' ) : ?>
 				<!-- App Showcase Layout -->
-				<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center; padding: 70px 0;">
+				<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px; align-items: center; padding: 70px 0;">
 					<div>
 						<?php if ( ! empty( $badge ) ) : ?>
 							<span class="mh-hero-badge" data-mh-focus="mh_hero_badge" style="display: inline-block; padding: 3px 10px; background: color-mix(in srgb, var(--mh-color-brand-base, #2563eb) 12%, transparent); color: var(--mh-color-brand-base, #2563eb); border-radius: 9999px; font-size: 11px; font-weight: 700; margin-bottom: 14px;">
